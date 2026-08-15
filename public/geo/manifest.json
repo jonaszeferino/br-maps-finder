@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-08-13T19:08:19.185Z",
+  "states": [
+    {
+      "uf": "AC",
+      "municipalityCount": 22
+    },
+    {
+      "uf": "AP",
+      "municipalityCount": 16
+    },
+    {
+      "uf": "AM",
+      "municipalityCount": 62
+    },
+    {
+      "uf": "PA",
+      "municipalityCount": 144
+    },
+    {
+      "uf": "RO",
+      "municipalityCount": 52
+    },
+    {
+      "uf": "RR",
+      "municipalityCount": 15
+    },
+    {
+      "uf": "TO",
+      "municipalityCount": 139
+    },
+    {
+      "uf": "AL",
+      "municipalityCount": 102
+    },
+    {
+      "uf": "BA",
+      "municipalityCount": 417
+    },
+    {
+      "uf": "CE",
+      "municipalityCount": 184
+    },
+    {
+      "uf": "MA",
+      "municipalityCount": 217
+    },
+    {
+      "uf": "PB",
+      "municipalityCount": 223
+    },
+    {
+      "uf": "PE",
+      "municipalityCount": 185
+    },
+    {
+      "uf": "PI",
+      "municipalityCount": 224
+    },
+    {
+      "uf": "RN",
+      "municipalityCount": 167
+    },
+    {
+      "uf": "SE",
+      "municipalityCount": 75
+    },
+    {
+      "uf": "DF",
+      "municipalityCount": 1
+    },
+    {
+      "uf": "GO",
+      "municipalityCount": 246
+    },
+    {
+      "uf": "MT",
+      "municipalityCount": 141
+    },
+    {
+      "uf": "MS",
+      "municipalityCount": 79
+    },
+    {
+      "uf": "ES",
+      "municipalityCount": 78
+    },
+    {
+      "uf": "MG",
+      "municipalityCount": 853
+    },
+    {
+      "uf": "RJ",
+      "municipalityCount": 92
+    },
+    {
+      "uf": "SP",
+      "municipalityCount": 645
+    },
+    {
+      "uf": "PR",
+      "municipalityCount": 399
+    },
+    {
+      "uf": "RS",
+      "municipalityCount": 496
+    },
+    {
+      "uf": "SC",
+      "municipalityCount": 295
+    }
+  ]
+}

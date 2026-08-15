@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "geo:fetch": "node scripts/fetch-brazil-geo.mjs",
-    "borders:rs": "node scripts/build-borders.mjs rs"
+    "borders:rs": "node scripts/build-borders.mjs rs",
+    "borders:br": "node scripts/build-borders.mjs br"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

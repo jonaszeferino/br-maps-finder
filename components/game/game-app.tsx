@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import { BorderGame } from "@/components/game/border-game"
 import { MuniGame } from "@/components/game/muni-game"
 import { StartMenu } from "@/components/game/start-menu"
-import { loadBordersCatalog } from "@/lib/game/borders"
 import type { GameMode } from "@/lib/game/modes"
 import type { RoundCount } from "@/lib/game/ranking"
 
@@ -29,15 +28,17 @@ export function GameApp() {
     let cancelled = false
     const load = async () => {
       try {
-        const [borders, geoRes] = await Promise.all([
-          loadBordersCatalog("rs"),
-          fetch("/geo/rs.json", { cache: "force-cache" }),
-        ])
-        if (!geoRes.ok) throw new Error(`Geo RS: ${geoRes.status}`)
-        const geo = (await geoRes.json()) as { features?: unknown[] }
+        const res = await fetch("/geo/game-manifest.json", {
+          cache: "force-cache",
+        })
+        if (!res.ok) throw new Error(`Manifesto: ${res.status}`)
+        const manifest = (await res.json()) as {
+          borderCount: number
+          municipalityCount: number
+        }
         if (cancelled) return
-        setBorderCount(borders.borderCount)
-        setMunicipalityCount(geo.features?.length ?? 0)
+        setBorderCount(manifest.borderCount)
+        setMunicipalityCount(manifest.municipalityCount)
         setLoading(false)
       } catch (err) {
         console.error(err)

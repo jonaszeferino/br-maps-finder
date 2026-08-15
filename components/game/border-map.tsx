@@ -55,12 +55,25 @@ export function BorderMap({ geo, border, hintLevel, revealed }: Props) {
   const showMuniFill = hintLevel >= 1 || revealed
   const showStateSilhouette = hintLevel >= 3 || revealed
   const showEdge = true
+  const targetStateCodes = useMemo(
+    () => new Set([border.a.id.slice(0, 2), border.b.id.slice(0, 2)]),
+    [border.a.id, border.b.id],
+  )
+  const stateGeo = useMemo<FeatureCollection<Geometry, { id: string; name: string }>>(
+    () => ({
+      type: "FeatureCollection",
+      features: geo.features.filter((f) =>
+        targetStateCodes.has(String(f.properties?.id ?? "").slice(0, 2)),
+      ),
+    }),
+    [geo, targetStateCodes],
+  )
 
   const fitTarget = useMemo((): Feature | FeatureCollection => {
     const a = geo.features.find((f) => String(f.properties?.id) === border.a.id)
     const b = geo.features.find((f) => String(f.properties?.id) === border.b.id)
 
-    if (showStateSilhouette) return geo
+    if (showStateSilhouette) return stateGeo
 
     if (showMuniFill && a && b) {
       return {
@@ -88,8 +101,8 @@ export function BorderMap({ geo, border, hintLevel, revealed }: Props) {
       }
     }
 
-    return geo
-  }, [geo, border, showStateSilhouette, showMuniFill])
+    return stateGeo
+  }, [geo, border, showStateSilhouette, showMuniFill, stateGeo])
 
   const { statePaths, muniA, muniB, edgePath } = useMemo(() => {
     const projection = geoMercator().fitExtent(
@@ -101,7 +114,7 @@ export function BorderMap({ geo, border, hintLevel, revealed }: Props) {
     )
     const pathGen = geoPath(projection)
 
-    const statePaths = geo.features
+    const statePaths = stateGeo.features
       .map((f) => {
         const id = String(f.properties?.id ?? "")
         const d = pathGen(f)
@@ -130,7 +143,7 @@ export function BorderMap({ geo, border, hintLevel, revealed }: Props) {
     }
 
     return { statePaths, muniA, muniB, edgePath }
-  }, [geo, border, fitTarget])
+  }, [geo, stateGeo, border, fitTarget])
 
   useEffect(() => {
     setView(INITIAL_VIEW)

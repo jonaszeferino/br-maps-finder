@@ -65,6 +65,14 @@ export function getStateByUf(uf: string): BrazilState | undefined {
   return BRAZIL_STATES.find((s) => s.uf === uf.toUpperCase())
 }
 
+export function getStateByMuniId(muniId: string): BrazilState | undefined {
+  return BRAZIL_STATES.find((s) => muniId.startsWith(s.ibgeCode))
+}
+
+export function getRegionName(regionId: BrazilRegionId): string {
+  return BRAZIL_REGIONS.find((r) => r.id === regionId)?.name ?? regionId
+}
+
 export function getStatesByRegion(regionId: BrazilRegionId): BrazilState[] {
   return BRAZIL_STATES.filter((s) => s.regionId === regionId).sort((a, b) =>
     a.name.localeCompare(b.name, "pt-BR"),

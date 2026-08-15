@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import type { FeatureCollection, Geometry } from "geojson"
-import { Lightbulb, RotateCcw, Search, Timer, X } from "lucide-react"
+import { Home, Lightbulb, RotateCcw, Search, Timer, X } from "lucide-react"
 import { BorderMap } from "@/components/game/border-map"
 import { HintSteps } from "@/components/game/hint-steps"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -35,13 +35,11 @@ import {
   timePenalty,
 } from "@/lib/game/timer"
 import type { Border, BordersCatalog, HintLevel, RoundStatus } from "@/lib/game/types"
-import { BRAZIL_REGIONS, getStateByUf } from "@/lib/brazil-states"
+import { getRegionName, getStateByMuniId } from "@/lib/brazil-states"
 import { cn } from "@/lib/utils"
 
 type Geo = FeatureCollection<Geometry, { id: string; name: string }>
 type Phase = "playing" | "finished"
-
-const UF = "RS"
 
 type Props = {
   playerName: string
@@ -78,9 +76,22 @@ export function BorderGame({ playerName, totalRounds, onExitToMenu }: Props) {
   const sessionScoreRef = useRef(0)
   const wonRoundsRef = useRef(0)
 
-  const state = getStateByUf(UF)!
-  const regionName =
-    BRAZIL_REGIONS.find((r) => r.id === state.regionId)?.name ?? state.regionId
+  const borderStates = useMemo(() => {
+    if (!border) return []
+    const states = [
+      getStateByMuniId(border.a.id),
+      getStateByMuniId(border.b.id),
+    ].filter((s): s is NonNullable<typeof s> => Boolean(s))
+    return states.filter(
+      (state, index) => states.findIndex((s) => s.uf === state.uf) === index,
+    )
+  }, [border])
+  const regionName = [
+    ...new Set(borderStates.map((s) => getRegionName(s.regionId))),
+  ].join(" e ")
+  const stateLabel = borderStates
+    .map((s) => `${s.name} (${s.uf})`)
+    .join(" e ")
   const munis = useMemo(
     () => (catalog ? municipalityOptionsFromCatalog(catalog) : []),
     [catalog],
@@ -113,12 +124,12 @@ export function BorderGame({ playerName, totalRounds, onExitToMenu }: Props) {
       setError(null)
       try {
         const [borders, geoRes] = await Promise.all([
-          loadBordersCatalog("rs"),
-          fetch("/geo/rs.json", { cache: "force-cache" }),
+          loadBordersCatalog("br"),
+          fetch("/geo/br.json", { cache: "force-cache" }),
         ])
-        if (!geoRes.ok) throw new Error(`Geo RS: ${geoRes.status}`)
+        if (!geoRes.ok) throw new Error(`Geo Brasil: ${geoRes.status}`)
         const geoData = (await geoRes.json()) as Geo
-        if (!geoData.features?.length) throw new Error("Geo RS vazio")
+        if (!geoData.features?.length) throw new Error("Geo Brasil vazio")
         if (cancelled) return
         setCatalog(borders)
         setGeo(geoData)
@@ -282,7 +293,7 @@ export function BorderGame({ playerName, totalRounds, onExitToMenu }: Props) {
       <div className="flex h-dvh items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-3 text-muted-foreground">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-primary" />
-          <p className="text-sm">Carregando fronteiras do RS…</p>
+          <p className="text-sm">Carregando fronteiras do Brasil…</p>
         </div>
       </div>
     )
@@ -316,13 +327,25 @@ export function BorderGame({ playerName, totalRounds, onExitToMenu }: Props) {
   return (
     <div className="flex h-dvh flex-col overflow-y-auto bg-background lg:overflow-hidden">
       <header className="sticky top-0 z-40 flex shrink-0 flex-col items-stretch gap-2 border-b border-border bg-background/95 px-3 py-2.5 backdrop-blur sm:static sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
-        <div>
-          <h1 className="text-base font-semibold leading-none text-foreground">
-            Fronteiras
-          </h1>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {playerName} · rodada {roundIndex + 1}/{totalRounds}
-          </p>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9 shrink-0"
+            aria-label="Voltar para a home"
+            onClick={onExitToMenu}
+          >
+            <Home className="h-4 w-4" />
+          </Button>
+          <div>
+            <h1 className="text-base font-semibold leading-none text-foreground">
+              Fronteiras
+            </h1>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {playerName} · rodada {roundIndex + 1}/{totalRounds}
+            </p>
+          </div>
         </div>
         <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-start sm:gap-6">
           <Stat value={`${sessionScore}`} label="pontos" />
@@ -505,8 +528,7 @@ export function BorderGame({ playerName, totalRounds, onExitToMenu }: Props) {
             <UnlockedHints
               hintLevel={hintLevel}
               regionName={regionName}
-              stateName={state.name}
-              stateUf={state.uf}
+              stateLabel={stateLabel}
             />
 
             <details className="mt-auto border-t border-border pt-3 text-xs text-muted-foreground lg:space-y-2 lg:pt-4" open>
@@ -574,13 +596,11 @@ function FinishedScreen({
 function UnlockedHints({
   hintLevel,
   regionName,
-  stateName,
-  stateUf,
+  stateLabel,
 }: {
   hintLevel: HintLevel
   regionName: string
-  stateName: string
-  stateUf: string
+  stateLabel: string
 }) {
   const items: { label: string; value: string }[] = [
     { label: "Mapa", value: "Risco da fronteira" },
@@ -596,7 +616,7 @@ function UnlockedHints({
     items.push({ label: "Silhueta", value: "Contorno do estado no mapa" })
   }
   if (hintLevel >= 4) {
-    items.push({ label: "Estado", value: `${stateName} (${stateUf})` })
+    items.push({ label: "Estado", value: stateLabel })
   }
   if (hintLevel >= 5) {
     items.push({ label: "Opções", value: "3 alternativas para cada município" })

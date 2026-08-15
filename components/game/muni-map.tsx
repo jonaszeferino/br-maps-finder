@@ -53,17 +53,27 @@ export function MuniMap({ geo, municipality, hintLevel, revealed }: Props) {
   } | null>(null)
 
   const showStateSilhouette = hintLevel >= 2 || revealed
+  const stateCode = municipality.id.slice(0, 2)
+  const stateGeo = useMemo<Geo>(
+    () => ({
+      type: "FeatureCollection",
+      features: geo.features.filter((f) =>
+        String(f.properties?.id ?? "").startsWith(stateCode),
+      ),
+    }),
+    [geo, stateCode],
+  )
 
   const fitTarget = useMemo((): Feature | FeatureCollection => {
     const feat = geo.features.find(
       (f) => String(f.properties?.id) === municipality.id,
     )
-    if (showStateSilhouette) return geo
+    if (showStateSilhouette) return stateGeo
     if (feat) {
       return { type: "FeatureCollection", features: [feat] }
     }
-    return geo
-  }, [geo, municipality.id, showStateSilhouette])
+    return stateGeo
+  }, [geo, stateGeo, municipality.id, showStateSilhouette])
 
   const { statePaths, muniPath } = useMemo(() => {
     const projection = geoMercator().fitExtent(
@@ -75,7 +85,7 @@ export function MuniMap({ geo, municipality, hintLevel, revealed }: Props) {
     )
     const pathGen = geoPath(projection)
 
-    const statePaths = geo.features
+    const statePaths = stateGeo.features
       .map((f) => {
         const id = String(f.properties?.id ?? "")
         const d = pathGen(f)
@@ -90,7 +100,7 @@ export function MuniMap({ geo, municipality, hintLevel, revealed }: Props) {
     const muniPath = feat ? pathGen(feat) : null
 
     return { statePaths, muniPath }
-  }, [geo, municipality.id, fitTarget])
+  }, [geo, stateGeo, municipality.id, fitTarget])
 
   useEffect(() => {
     setView(INITIAL_VIEW)

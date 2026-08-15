@@ -75,7 +75,7 @@ export function StartMenu({
             Brasil Guess
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Escolha o modo e adivinhe o mapa do RS
+            Escolha o modo e explore todos os municípios do Brasil
           </p>
         </div>
 

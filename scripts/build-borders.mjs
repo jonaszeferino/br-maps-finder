@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
  * Detecta adjacências municipais via arestas compartilhadas
- * e gera public/geo/borders-{uf}.json
+ * e gera public/geo/borders-{uf}.json.
+ * Com "br", combina os 27 GeoJSONs e inclui fronteiras interestaduais.
  *
- * Uso: node scripts/build-borders.mjs rs
+ * Uso: node scripts/build-borders.mjs rs|br
  */
 
 import { readFile, writeFile } from "node:fs/promises"
@@ -15,6 +16,12 @@ const GEO_DIR = path.join(__dirname, "..", "public", "geo")
 
 const PRECISION = 4
 const uf = (process.argv[2] ?? "rs").toLowerCase()
+
+const STATE_UFS = [
+  "ac", "al", "am", "ap", "ba", "ce", "df", "es", "go",
+  "ma", "mg", "ms", "mt", "pa", "pb", "pe", "pi", "pr",
+  "rj", "rn", "ro", "rr", "rs", "sc", "se", "sp", "to",
+]
 
 function roundCoord(n) {
   return Number(n.toFixed(PRECISION))
@@ -68,29 +75,53 @@ function shortIbge(id) {
 }
 
 async function main() {
-  const geoPath = path.join(GEO_DIR, `${uf}.json`)
-  const raw = await readFile(geoPath, "utf8")
-  const geo = JSON.parse(raw)
+  const targetUfs = uf === "br" ? STATE_UFS : [uf]
+  const features = []
 
-  /** @type {Map<string, { id: string, name: string }>} */
+  for (const stateUf of targetUfs) {
+    const geoPath = path.join(GEO_DIR, `${stateUf}.json`)
+    const raw = await readFile(geoPath, "utf8")
+    const geo = JSON.parse(raw)
+    for (const feature of geo.features) {
+      features.push({
+        ...feature,
+        properties: {
+          ...feature.properties,
+          uf: stateUf.toUpperCase(),
+        },
+      })
+    }
+  }
+
+  if (uf === "br") {
+    const brazilGeo = {
+      type: "FeatureCollection",
+      features,
+    }
+    await writeFile(
+      path.join(GEO_DIR, "br.json"),
+      JSON.stringify(brazilGeo),
+      "utf8",
+    )
+  }
+
+  /** @type {Map<string, { id: string, name: string, uf: string }>} */
   const edgeOwners = new Map()
-  /** @type {Map<string, [number, number][]>} */
-  const edgeCoords = new Map()
-  /** @type {Map<string, { a: {id:string,name:string}, b: {id:string,name:string}, shared: [number,number][][] }>} */
+  /** @type {Map<string, { a: {id:string,name:string,uf:string}, b: {id:string,name:string,uf:string}, shared: [number,number][][] }>} */
   const pairs = new Map()
 
-  for (const feature of geo.features) {
+  for (const feature of features) {
     const id = String(feature.properties?.id ?? "")
     const name = String(feature.properties?.name ?? id)
+    const stateUf = String(feature.properties?.uf ?? "").toUpperCase()
     if (!id) continue
-    const owner = { id, name }
+    const owner = { id, name, uf: stateUf }
     const edges = collectEdges(feature.geometry)
 
     for (const [key, coords] of edges) {
       const other = edgeOwners.get(key)
       if (!other) {
         edgeOwners.set(key, owner)
-        edgeCoords.set(key, coords)
         continue
       }
       if (other.id === owner.id) continue
@@ -113,8 +144,8 @@ async function main() {
       const sharedEdge = chainSharedEdges(shared)
       return {
         id: `${uf}-${shortIbge(a.id)}-${shortIbge(b.id)}`,
-        a: { id: a.id, name: a.name },
-        b: { id: b.id, name: b.name },
+        a: { id: a.id, name: a.name, uf: a.uf },
+        b: { id: b.id, name: b.name, uf: b.uf },
         sharedEdge,
       }
     })
@@ -129,8 +160,19 @@ async function main() {
 
   const outPath = path.join(GEO_DIR, `borders-${uf}.json`)
   await writeFile(outPath, JSON.stringify(out), "utf8")
+  if (uf === "br") {
+    await writeFile(
+      path.join(GEO_DIR, "game-manifest.json"),
+      JSON.stringify({
+        generatedAt: out.generatedAt,
+        municipalityCount: features.length,
+        borderCount: borders.length,
+      }),
+      "utf8",
+    )
+  }
   console.log(
-    `OK ${uf.toUpperCase()}: ${borders.length} fronteiras → ${outPath}`,
+    `OK ${uf.toUpperCase()}: ${features.length} municípios, ${borders.length} fronteiras → ${outPath}`,
   )
 }
 

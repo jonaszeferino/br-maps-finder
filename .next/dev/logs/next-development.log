@@ -26,3 +26,46 @@
 {"timestamp":"00:54:06.029","source":"Server","level":"LOG","message":"✓ Compiled in 20ms"}
 {"timestamp":"00:57:53.240","source":"Server","level":"LOG","message":"✓ Compiled in 79ms"}
 {"timestamp":"00:57:53.644","source":"Server","level":"LOG","message":"✓ Compiled in 31ms"}
+{"timestamp":"01:03:49.502","source":"Server","level":"LOG","message":"✓ Compiled in 69ms"}
+{"timestamp":"01:03:52.083","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"01:03:52.125","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"01:03:52.374","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:03:52.506","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"01:03:52.542","source":"Server","level":"LOG","message":"✓ Compiled in 64ms"}
+{"timestamp":"01:03:52.574","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:13:49.647","source":"Server","level":"LOG","message":"✓ Compiled in 56ms"}
+{"timestamp":"01:13:51.772","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"01:13:53.089","source":"Server","level":"LOG","message":"✓ Compiled in 36ms"}
+{"timestamp":"01:13:53.567","source":"Server","level":"LOG","message":"✓ Compiled in 18ms"}
+{"timestamp":"01:41:27.210","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:45:01.323","source":"Server","level":"LOG","message":"✓ Compiled in 202ms"}
+{"timestamp":"01:45:19.055","source":"Server","level":"LOG","message":"✓ Compiled in 87ms"}
+{"timestamp":"01:45:19.467","source":"Server","level":"LOG","message":"✓ Compiled in 38ms"}
+{"timestamp":"01:48:50.725","source":"Server","level":"LOG","message":"✓ Compiled in 39ms"}
+{"timestamp":"01:48:51.748","source":"Server","level":"LOG","message":"✓ Compiled in 110ms"}
+{"timestamp":"01:48:53.332","source":"Server","level":"LOG","message":"✓ Compiled in 167ms"}
+{"timestamp":"01:49:15.273","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:53:23.341","source":"Server","level":"LOG","message":"✓ Compiled in 73ms"}
+{"timestamp":"01:53:23.819","source":"Server","level":"LOG","message":"✓ Compiled in 86ms"}
+{"timestamp":"01:53:24.635","source":"Server","level":"LOG","message":"✓ Compiled in 44ms"}
+{"timestamp":"01:55:11.952","source":"Server","level":"LOG","message":"✓ Compiled in 31ms"}
+{"timestamp":"01:55:16.022","source":"Server","level":"LOG","message":"✓ Compiled in 58ms"}
+{"timestamp":"02:16:58.014","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"02:17:55.183","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"02:19:33.669","source":"Server","level":"LOG","message":"✓ Compiled in 139ms"}
+{"timestamp":"02:19:41.948","source":"Server","level":"LOG","message":"✓ Compiled in 70ms"}
+{"timestamp":"02:19:46.758","source":"Server","level":"LOG","message":"✓ Compiled in 48ms"}
+{"timestamp":"02:19:47.202","source":"Server","level":"LOG","message":"✓ Compiled in 32ms"}
+{"timestamp":"02:21:33.852","source":"Server","level":"LOG","message":"✓ Compiled in 144ms"}
+{"timestamp":"02:21:41.844","source":"Server","level":"LOG","message":"✓ Compiled in 115ms"}
+{"timestamp":"02:21:44.263","source":"Server","level":"LOG","message":"✓ Compiled in 78ms"}
+{"timestamp":"02:21:44.924","source":"Browser","level":"ERROR","message":"Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). "}
+{"timestamp":"02:21:44.926","source":"Server","level":"ERROR","message":"[browser] \"Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template).\" \"\""}
+{"timestamp":"02:21:45.854","source":"Server","level":"LOG","message":"✓ Compiled in 29ms"}
+{"timestamp":"02:21:47.103","source":"Server","level":"LOG","message":"✓ Compiled in 94ms"}
+{"timestamp":"02:21:50.749","source":"Server","level":"LOG","message":"✓ Compiled in 40ms"}
+{"timestamp":"02:21:52.664","source":"Server","level":"LOG","message":"✓ Compiled in 36ms"}
+{"timestamp":"02:21:54.487","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}
+{"timestamp":"02:21:55.587","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"02:21:55.966","source":"Server","level":"LOG","message":"✓ Compiled in 19ms"}
+{"timestamp":"02:22:00.841","source":"Server","level":"LOG","message":"✓ Compiled in 25ms"}

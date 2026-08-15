@@ -1,0 +1,143 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import { MapPin, Trophy } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { ThemeToggle } from "@/components/theme-toggle"
+import {
+  ROUND_OPTIONS,
+  loadRanking,
+  type RankingEntry,
+  type RoundCount,
+} from "@/lib/game/ranking"
+import { cn } from "@/lib/utils"
+
+type Props = {
+  borderCount: number
+  onStart: (opts: { rounds: RoundCount; playerName: string }) => void
+}
+
+export function StartMenu({ borderCount, onStart }: Props) {
+  const [rounds, setRounds] = useState<RoundCount>(10)
+  const [playerName, setPlayerName] = useState("")
+  const [ranking, setRanking] = useState<RankingEntry[]>([])
+
+  useEffect(() => {
+    setRanking(loadRanking().slice(0, 10))
+    try {
+      const saved = window.localStorage.getItem("fronteiras-player-name")
+      if (saved) setPlayerName(saved)
+    } catch {
+      // ignore
+    }
+  }, [])
+
+  const handleStart = () => {
+    const name = playerName.trim() || "Anônimo"
+    try {
+      window.localStorage.setItem("fronteiras-player-name", name)
+    } catch {
+      // ignore
+    }
+    onStart({ rounds, playerName: name })
+  }
+
+  return (
+    <div className="relative flex h-dvh flex-col overflow-y-auto bg-background">
+      <div className="absolute right-4 top-4 z-10">
+        <ThemeToggle />
+      </div>
+      <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center gap-8 px-5 py-10">
+        <div className="text-center">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+            <MapPin className="h-6 w-6" />
+          </div>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Fronteiras
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Adivinhe os dois municípios pela fronteira · {borderCount} no RS
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-xs font-medium text-muted-foreground">
+            Seu nome
+          </label>
+          <Input
+            value={playerName}
+            onChange={(e) => setPlayerName(e.target.value)}
+            placeholder="Como quer aparecer no ranking"
+            maxLength={24}
+          />
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-muted-foreground">
+            Quantas rodadas?
+          </p>
+          <div className="grid grid-cols-4 gap-2">
+            {ROUND_OPTIONS.map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setRounds(n)}
+                className={cn(
+                  "rounded-lg border py-3 font-mono text-sm font-semibold transition-colors",
+                  rounds === n
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-foreground hover:bg-secondary",
+                )}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <Button type="button" size="lg" className="w-full" onClick={handleStart}>
+          Começar partida
+        </Button>
+
+        <p className="text-center text-xs text-muted-foreground">
+          A cada dica: 5s de graça, depois −10 pts/s. Se o valor cair até a
+          próxima dica, o step avança automaticamente.
+        </p>
+
+        <section className="rounded-xl border border-border bg-card p-4">
+          <div className="mb-3 flex items-center gap-2">
+            <Trophy className="h-4 w-4 text-foreground" />
+            <h2 className="text-sm font-semibold text-foreground">Ranking</h2>
+          </div>
+          {ranking.length === 0 ? (
+            <p className="text-xs text-muted-foreground">
+              Nenhuma partida ainda. Seja o primeiro!
+            </p>
+          ) : (
+            <ol className="space-y-2">
+              {ranking.map((entry, i) => (
+                <li
+                  key={entry.id}
+                  className="flex items-center justify-between gap-3 text-sm"
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="w-5 shrink-0 font-mono text-xs text-muted-foreground">
+                      {i + 1}.
+                    </span>
+                    <span className="truncate font-medium text-foreground">
+                      {entry.playerName}
+                    </span>
+                  </span>
+                  <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                    {entry.totalScore} pts · {entry.rounds}r
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      </div>
+    </div>
+  )
+}

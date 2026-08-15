@@ -52,8 +52,8 @@ export function BorderMap({ geo, border, hintLevel, revealed }: Props) {
     captured: boolean
   } | null>(null)
 
-  const showStateSilhouette = hintLevel >= 2 || revealed
-  const showMuniFill = hintLevel >= 4 || revealed
+  const showMuniFill = hintLevel >= 1 || revealed
+  const showStateSilhouette = hintLevel >= 3 || revealed
   const showEdge = true
 
   const fitTarget = useMemo((): Feature | FeatureCollection => {
@@ -284,8 +284,8 @@ export function BorderMap({ geo, border, hintLevel, revealed }: Props) {
               <path
                 key={f.id}
                 d={f.d}
-                fill="#e8eef4"
-                stroke="#b8c4d0"
+                fill="var(--map-state-fill)"
+                stroke="var(--map-state-stroke)"
                 strokeWidth={0.4 / view.zoom}
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
@@ -295,8 +295,8 @@ export function BorderMap({ geo, border, hintLevel, revealed }: Props) {
           {showMuniFill && muniA && (
             <path
               d={muniA}
-              fill={revealed ? "#2f9e9a" : "#7eb8d4"}
-              stroke="#3d6b82"
+              fill="var(--map-muni-a)"
+              stroke="var(--map-muni-a-stroke)"
               strokeWidth={1.2 / view.zoom}
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
@@ -306,8 +306,8 @@ export function BorderMap({ geo, border, hintLevel, revealed }: Props) {
           {showMuniFill && muniB && (
             <path
               d={muniB}
-              fill={revealed ? "#e8a04a" : "#7eb8d4"}
-              stroke="#3d6b82"
+              fill="var(--map-muni-b)"
+              stroke="var(--map-muni-b-stroke)"
               strokeWidth={1.2 / view.zoom}
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
@@ -318,7 +318,7 @@ export function BorderMap({ geo, border, hintLevel, revealed }: Props) {
             <path
               d={edgePath}
               fill="none"
-              stroke="#1a1a1a"
+              stroke="var(--map-edge)"
               strokeWidth={(showMuniFill ? 2.2 : 3.2) / view.zoom}
               strokeLinecap="round"
               strokeLinejoin="round"

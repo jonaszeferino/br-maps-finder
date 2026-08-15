@@ -1,10 +1,12 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import type { FeatureCollection, Geometry } from "geojson"
-import { Lightbulb, RotateCcw, Search, X } from "lucide-react"
+import { Lightbulb, RotateCcw, Search, Timer, X } from "lucide-react"
 import { BorderMap } from "@/components/game/border-map"
 import { HintSteps } from "@/components/game/hint-steps"
+import { StartMenu } from "@/components/game/start-menu"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -22,11 +24,23 @@ import {
   nextHintLevel,
   scoreForHint,
 } from "@/lib/game/hints"
+import {
+  saveRankingEntry,
+  type RoundCount,
+} from "@/lib/game/ranking"
+import {
+  TIMER_DECAY_PER_SECOND,
+  TIMER_GRACE_SECONDS,
+  formatTimer,
+  liveRoundScore,
+  timePenalty,
+} from "@/lib/game/timer"
 import type { Border, BordersCatalog, HintLevel, RoundStatus } from "@/lib/game/types"
 import { BRAZIL_REGIONS, getStateByUf } from "@/lib/brazil-states"
 import { cn } from "@/lib/utils"
 
 type Geo = FeatureCollection<Geometry, { id: string; name: string }>
+type Phase = "menu" | "playing" | "finished"
 
 const UF = "RS"
 
@@ -36,12 +50,17 @@ export function BorderGame() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
+  const [phase, setPhase] = useState<Phase>("menu")
+  const [playerName, setPlayerName] = useState("Anônimo")
+  const [totalRounds, setTotalRounds] = useState<RoundCount>(10)
+  const [roundIndex, setRoundIndex] = useState(0)
+  const [wonRounds, setWonRounds] = useState(0)
+  const [sessionScore, setSessionScore] = useState(0)
+
   const [border, setBorder] = useState<Border | null>(null)
   const [hintLevel, setHintLevel] = useState<HintLevel>(0)
   const [status, setStatus] = useState<RoundStatus>("playing")
   const [roundScore, setRoundScore] = useState(0)
-  const [sessionScore, setSessionScore] = useState(0)
-  const [roundsPlayed, setRoundsPlayed] = useState(0)
 
   const [guessA, setGuessA] = useState("")
   const [guessB, setGuessB] = useState("")
@@ -51,6 +70,11 @@ export function BorderGame() {
     optionsB: MuniOption[]
   } | null>(null)
 
+  const [elapsed, setElapsed] = useState(0)
+  const roundStartedAt = useRef<number | null>(null)
+  const sessionScoreRef = useRef(0)
+  const wonRoundsRef = useRef(0)
+
   const state = getStateByUf(UF)!
   const regionName =
     BRAZIL_REGIONS.find((r) => r.id === state.regionId)?.name ?? state.regionId
@@ -59,21 +83,24 @@ export function BorderGame() {
     [catalog],
   )
 
-  const startRound = useCallback(
-    (cat: BordersCatalog, excludeId?: string) => {
-      const next = pickRandomBorder(cat, excludeId)
-      const all = municipalityOptionsFromCatalog(cat)
-      setBorder(next)
-      setMcOptions(buildMultipleChoiceOptions(next, all, 3))
-      setHintLevel(0)
-      setStatus("playing")
-      setRoundScore(0)
-      setGuessA("")
-      setGuessB("")
-      setFeedback(null)
-    },
-    [],
-  )
+  const potentialScore = liveRoundScore(hintLevel, elapsed)
+  const penalty = timePenalty(elapsed)
+  const inDecay = elapsed >= TIMER_GRACE_SECONDS
+
+  const beginRound = useCallback((cat: BordersCatalog, excludeId?: string) => {
+    const next = pickRandomBorder(cat, excludeId)
+    const all = municipalityOptionsFromCatalog(cat)
+    setBorder(next)
+    setMcOptions(buildMultipleChoiceOptions(next, all, 3))
+    setHintLevel(0)
+    setStatus("playing")
+    setRoundScore(0)
+    setGuessA("")
+    setGuessB("")
+    setFeedback(null)
+    setElapsed(0)
+    roundStartedAt.current = Date.now()
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -92,7 +119,6 @@ export function BorderGame() {
         if (cancelled) return
         setCatalog(borders)
         setGeo(geoData)
-        startRound(borders)
         setLoading(false)
       } catch (err) {
         console.error(err)
@@ -107,37 +133,107 @@ export function BorderGame() {
     return () => {
       cancelled = true
     }
-  }, [startRound])
+  }, [])
+
+  // Relógio da rodada
+  useEffect(() => {
+    if (phase !== "playing" || status !== "playing") return
+    const id = window.setInterval(() => {
+      if (roundStartedAt.current == null) return
+      setElapsed((Date.now() - roundStartedAt.current) / 1000)
+    }, 200)
+    return () => window.clearInterval(id)
+  }, [phase, status, border?.id])
+
+  const finishMatch = useCallback(
+    (finalScore: number, finalWon: number) => {
+      saveRankingEntry({
+        playerName,
+        totalScore: finalScore,
+        rounds: totalRounds,
+        wonRounds: finalWon,
+      })
+      setPhase("finished")
+    },
+    [playerName, totalRounds],
+  )
+
+  const endRound = useCallback((result: "won" | "lost", points: number) => {
+    setStatus(result)
+    setRoundScore(points)
+    roundStartedAt.current = null
+
+    if (result === "won") {
+      const nextScore = sessionScoreRef.current + points
+      const nextWon = wonRoundsRef.current + 1
+      sessionScoreRef.current = nextScore
+      wonRoundsRef.current = nextWon
+      setSessionScore(nextScore)
+      setWonRounds(nextWon)
+      setFeedback(`Acertou! +${points} pontos`)
+    }
+  }, [])
+
+  const applyHintAdvance = useCallback((next: HintLevel, auto: boolean) => {
+    setHintLevel(next)
+    setElapsed(0)
+    roundStartedAt.current = Date.now()
+    if (next === 5) {
+      setGuessA("")
+      setGuessB("")
+    }
+    setFeedback(
+      auto
+        ? `Tempo esgotou o valor — dica liberada: ${HINT_LABELS[next]}`
+        : null,
+    )
+  }, [])
+
+  // Se o timer chegar no valor do próximo step, avança a dica sozinho
+  useEffect(() => {
+    if (phase !== "playing" || status !== "playing") return
+
+    const current = liveRoundScore(hintLevel, elapsed)
+    const next = nextHintLevel(hintLevel)
+
+    if (next != null) {
+      const threshold = scoreForHint(next)
+      if (current <= threshold) {
+        applyHintAdvance(next, true)
+      }
+      return
+    }
+
+    // Última dica: zerar = fim da rodada
+    if (current <= 0) {
+      setFeedback(
+        border
+          ? `Tempo esgotado. Resposta: ${border.a.name} ↔ ${border.b.name}`
+          : "Tempo esgotado",
+      )
+      endRound("lost", 0)
+    }
+  }, [phase, status, hintLevel, elapsed, applyHintAdvance, endRound, border])
 
   const revealHint = () => {
     if (status !== "playing") return
     const next = nextHintLevel(hintLevel)
     if (next == null) {
-      setStatus("lost")
-      setRoundScore(0)
       setFeedback(
         border
           ? `Resposta: ${border.a.name} ↔ ${border.b.name}`
           : "Fim das dicas",
       )
-      setRoundsPlayed((n) => n + 1)
+      endRound("lost", 0)
       return
     }
-    setHintLevel(next)
-    if (next === 5) {
-      // Força escolha entre as opções da dica
-      setGuessA("")
-      setGuessB("")
-    }
-    setFeedback(null)
+    applyHintAdvance(next, false)
   }
 
   const giveUp = () => {
     if (status !== "playing" || !border) return
-    setStatus("lost")
-    setRoundScore(0)
     setFeedback(`Resposta: ${border.a.name} ↔ ${border.b.name}`)
-    setRoundsPlayed((n) => n + 1)
+    endRound("lost", 0)
   }
 
   const submitGuess = () => {
@@ -148,34 +244,54 @@ export function BorderGame() {
     }
     const ok = checkGuess(border, guessA, guessB)
     if (ok) {
-      const points = scoreForHint(hintLevel)
-      setStatus("won")
-      setRoundScore(points)
-      setSessionScore((s) => s + points)
-      setFeedback(`Acertou! +${points} pontos`)
-      setRoundsPlayed((n) => n + 1)
+      const points = liveRoundScore(hintLevel, elapsed)
+      endRound("won", points)
       return
     }
 
-    // Múltipla escolha: uma tentativa só
     if (hintLevel >= 5) {
-      setStatus("lost")
-      setRoundScore(0)
       setFeedback(`Errado. Resposta: ${border.a.name} ↔ ${border.b.name}`)
-      setRoundsPlayed((n) => n + 1)
+      endRound("lost", 0)
       return
     }
 
     setFeedback("Errado — tente de novo ou libere uma dica")
   }
 
-  const nextRound = () => {
+  const goNext = () => {
     if (!catalog || !border) return
-    startRound(catalog, border.id)
+    const completed = roundIndex + 1
+    if (completed >= totalRounds) {
+      finishMatch(sessionScoreRef.current, wonRoundsRef.current)
+      return
+    }
+    setRoundIndex(completed)
+    beginRound(catalog, border.id)
   }
 
-  const potentialScore = scoreForHint(hintLevel)
+  const startMatch = (opts: { rounds: RoundCount; playerName: string }) => {
+    if (!catalog) return
+    setPlayerName(opts.playerName)
+    setTotalRounds(opts.rounds)
+    setRoundIndex(0)
+    setWonRounds(0)
+    setSessionScore(0)
+    sessionScoreRef.current = 0
+    wonRoundsRef.current = 0
+    setPhase("playing")
+    beginRound(catalog)
+  }
+
+  const backToMenu = () => {
+    setPhase("menu")
+    setBorder(null)
+    setStatus("playing")
+    setFeedback(null)
+    roundStartedAt.current = null
+  }
+
   const revealed = status === "won" || status === "lost"
+  const isLastRound = roundIndex + 1 >= totalRounds
 
   if (loading) {
     return (
@@ -188,13 +304,35 @@ export function BorderGame() {
     )
   }
 
-  if (error || !catalog || !geo || !border) {
+  if (error || !catalog || !geo) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-2 bg-background px-6 text-center">
         <p className="text-sm text-muted-foreground">Não foi possível iniciar o jogo.</p>
         {error && <p className="font-mono text-xs text-destructive">{error}</p>}
       </div>
     )
+  }
+
+  if (phase === "menu") {
+    return (
+      <StartMenu borderCount={catalog.borderCount} onStart={startMatch} />
+    )
+  }
+
+  if (phase === "finished") {
+    return (
+      <FinishedScreen
+        playerName={playerName}
+        totalScore={sessionScore}
+        totalRounds={totalRounds}
+        wonRounds={wonRounds}
+        onMenu={backToMenu}
+      />
+    )
+  }
+
+  if (!border) {
+    return null
   }
 
   return (
@@ -205,13 +343,33 @@ export function BorderGame() {
             Fronteiras
           </h1>
           <p className="mt-1 text-xs text-muted-foreground">
-            Adivinhe os dois municípios · {catalog.borderCount} fronteiras no RS
+            {playerName} · rodada {roundIndex + 1}/{totalRounds}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Stat value={`${sessionScore}`} label="pontos da sessão" />
-          <Stat value={`${roundsPlayed}`} label="rodadas" />
+          <Stat value={`${sessionScore}`} label="pontos" />
           <Stat value={`${potentialScore}`} label="vale agora" />
+          <div className="flex flex-col">
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 font-mono text-xl font-semibold leading-none",
+                inDecay && status === "playing"
+                  ? "text-destructive"
+                  : "text-foreground",
+              )}
+            >
+              <Timer className="h-4 w-4" />
+              {formatTimer(elapsed)}
+            </span>
+            <span className="mt-1 text-xs text-muted-foreground">
+              {status !== "playing"
+                ? "rodada encerrada"
+                : inDecay
+                  ? `−${TIMER_DECAY_PER_SECOND}/s (−${penalty})`
+                  : `graça ${Math.max(0, Math.ceil(TIMER_GRACE_SECONDS - elapsed))}s`}
+            </span>
+          </div>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -229,13 +387,27 @@ export function BorderGame() {
             />
           </div>
 
-          <div className="pointer-events-none absolute bottom-4 left-4 z-20 max-w-[min(22rem,calc(100%-2rem))] rounded-md border border-border bg-card/90 px-3 py-2 text-xs text-muted-foreground backdrop-blur">
-            <p className="font-medium text-foreground">{HINT_LABELS[hintLevel]}</p>
+          <div className="pointer-events-none absolute bottom-4 left-4 z-20 max-w-[min(22rem,calc(100%-2rem))] space-y-2">
+            <div className="rounded-md border border-border bg-card/90 px-3 py-2 text-xs text-muted-foreground backdrop-blur">
+              <p className="font-medium text-foreground">{HINT_LABELS[hintLevel]}</p>
+            </div>
             {hintLevel >= 1 && (
-              <p className="mt-1">Região: {regionName}</p>
-            )}
-            {hintLevel >= 3 && (
-              <p className="mt-0.5">Estado: {state.name} ({state.uf})</p>
+              <div className="flex items-center gap-4 rounded-md border border-border bg-card/90 px-3 py-2 text-xs backdrop-blur">
+                <span className="flex items-center gap-1.5 text-foreground">
+                  <span
+                    className="h-2.5 w-2.5 rounded-sm"
+                    style={{ background: "var(--map-muni-a)" }}
+                  />
+                  Município A
+                </span>
+                <span className="flex items-center gap-1.5 text-foreground">
+                  <span
+                    className="h-2.5 w-2.5 rounded-sm"
+                    style={{ background: "var(--map-muni-b)" }}
+                  />
+                  Município B
+                </span>
+              </div>
             )}
           </div>
         </div>
@@ -255,6 +427,7 @@ export function BorderGame() {
               <>
                 <ChoicePicker
                   label="Município A"
+                  accent="var(--map-muni-a)"
                   value={guessA}
                   onChange={setGuessA}
                   options={mcOptions.optionsA}
@@ -263,6 +436,7 @@ export function BorderGame() {
                 />
                 <ChoicePicker
                   label="Município B"
+                  accent="var(--map-muni-b)"
                   value={guessB}
                   onChange={setGuessB}
                   options={mcOptions.optionsB}
@@ -334,34 +508,133 @@ export function BorderGame() {
               <div className="flex flex-col gap-2">
                 {status === "won" && (
                   <p className="text-sm text-muted-foreground">
-                    Rodada: <span className="font-mono font-semibold text-foreground">+{roundScore}</span>
+                    Rodada:{" "}
+                    <span className="font-mono font-semibold text-foreground">
+                      +{roundScore}
+                    </span>
                   </p>
                 )}
                 <p className="text-xs text-muted-foreground">
                   {border.a.name} ↔ {border.b.name}
                 </p>
-                <Button type="button" size="lg" className="w-full" onClick={nextRound}>
+                <Button type="button" size="lg" className="w-full" onClick={goNext}>
                   <RotateCcw className="h-4 w-4" />
-                  Próxima fronteira
+                  {isLastRound ? "Ver resultado" : "Próxima fronteira"}
                 </Button>
               </div>
             )}
+
+            <UnlockedHints
+              hintLevel={hintLevel}
+              regionName={regionName}
+              stateName={state.name}
+              stateUf={state.uf}
+            />
 
             <div className="mt-auto space-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
               <p className="font-medium text-foreground">Pontuação</p>
               <ul className="space-y-1">
                 <li>1000 — só o risco</li>
+                <li>800 — + silhueta dos municípios</li>
                 <li>700 — + região</li>
-                <li>400 — + silhueta do estado</li>
-                <li>200 — + nome do estado</li>
-                <li>100 — + silhueta dos municípios</li>
-                <li>50 — + 3 opções para cada município</li>
+                <li>600 — + silhueta do estado</li>
+                <li>500 — + nome do estado</li>
+                <li>200 — + 3 opções para cada município</li>
                 <li>0 — sem acerto</li>
+                <li className="pt-1">
+                  A cada dica: {TIMER_GRACE_SECONDS}s de graça, depois −
+                  {TIMER_DECAY_PER_SECOND} pts/s. Ao chegar no valor da próxima
+                  dica, o step avança sozinho.
+                </li>
               </ul>
             </div>
           </div>
         </aside>
       </div>
+    </div>
+  )
+}
+
+function FinishedScreen({
+  playerName,
+  totalScore,
+  totalRounds,
+  wonRounds,
+  onMenu,
+}: {
+  playerName: string
+  totalScore: number
+  totalRounds: number
+  wonRounds: number
+  onMenu: () => void
+}) {
+  const avg = totalRounds > 0 ? Math.round(totalScore / totalRounds) : 0
+
+  return (
+    <div className="relative flex h-dvh flex-col items-center justify-center gap-6 bg-background px-5">
+      <div className="absolute right-4 top-4">
+        <ThemeToggle />
+      </div>
+      <div className="w-full max-w-md space-y-4 text-center">
+        <h1 className="text-2xl font-semibold text-foreground">Partida encerrada</h1>
+        <p className="text-sm text-muted-foreground">{playerName}</p>
+        <div className="grid grid-cols-3 gap-3 rounded-xl border border-border bg-card p-4">
+          <Stat value={`${totalScore}`} label="pontos" />
+          <Stat value={`${wonRounds}/${totalRounds}`} label="acertos" />
+          <Stat value={`${avg}`} label="média/rodada" />
+        </div>
+        <Button type="button" size="lg" className="w-full" onClick={onMenu}>
+          Voltar ao início
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+function UnlockedHints({
+  hintLevel,
+  regionName,
+  stateName,
+  stateUf,
+}: {
+  hintLevel: HintLevel
+  regionName: string
+  stateName: string
+  stateUf: string
+}) {
+  const items: { label: string; value: string }[] = [
+    { label: "Mapa", value: "Risco da fronteira" },
+  ]
+
+  if (hintLevel >= 1) {
+    items.push({ label: "Municípios", value: "Silhuetas dos dois municípios no mapa" })
+  }
+  if (hintLevel >= 2) {
+    items.push({ label: "Região", value: regionName })
+  }
+  if (hintLevel >= 3) {
+    items.push({ label: "Silhueta", value: "Contorno do estado no mapa" })
+  }
+  if (hintLevel >= 4) {
+    items.push({ label: "Estado", value: `${stateName} (${stateUf})` })
+  }
+  if (hintLevel >= 5) {
+    items.push({ label: "Opções", value: "3 alternativas para cada município" })
+  }
+
+  return (
+    <div className="rounded-lg border border-border bg-secondary/40 px-3 py-3">
+      <p className="text-xs font-medium text-foreground">Dicas liberadas</p>
+      <ul className="mt-2 space-y-1.5">
+        {items.map((item) => (
+          <li key={item.label} className="flex gap-2 text-xs">
+            <span className="shrink-0 font-medium text-muted-foreground">
+              {item.label}:
+            </span>
+            <span className="text-foreground">{item.value}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -379,6 +652,7 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 function ChoicePicker({
   label,
+  accent,
   value,
   onChange,
   options,
@@ -386,6 +660,7 @@ function ChoicePicker({
   excludeName,
 }: {
   label: string
+  accent: string
   value: string
   onChange: (v: string) => void
   options: MuniOption[]
@@ -396,7 +671,12 @@ function ChoicePicker({
 
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
+      <label className="mb-1.5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
+        <span
+          className="inline-block h-2.5 w-2.5 rounded-sm"
+          style={{ background: accent }}
+          aria-hidden
+        />
         {label}
       </label>
       <div className="flex flex-col gap-1.5">
@@ -413,10 +693,18 @@ function ChoicePicker({
               className={cn(
                 "rounded-lg border px-3 py-2 text-left text-sm transition-colors",
                 selected
-                  ? "border-primary bg-primary/10 text-foreground"
+                  ? "text-foreground"
                   : "border-border bg-card text-foreground hover:bg-secondary",
                 (disabled || taken) && "opacity-40",
               )}
+              style={
+                selected
+                  ? {
+                      borderColor: accent,
+                      backgroundColor: `color-mix(in oklab, ${accent} 18%, transparent)`,
+                    }
+                  : undefined
+              }
             >
               {opt.name}
             </button>

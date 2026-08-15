@@ -336,8 +336,8 @@ export function BorderGame() {
   }
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-background">
-      <header className="flex shrink-0 flex-col gap-3 border-b border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex h-dvh flex-col overflow-y-auto bg-background lg:overflow-hidden">
+      <header className="sticky top-0 z-40 flex shrink-0 flex-col items-stretch gap-2 border-b border-border bg-background/95 px-3 py-2.5 backdrop-blur sm:static sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
         <div>
           <h1 className="text-base font-semibold leading-none text-foreground">
             Fronteiras
@@ -346,13 +346,13 @@ export function BorderGame() {
             {playerName} · rodada {roundIndex + 1}/{totalRounds}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-start sm:gap-6">
           <Stat value={`${sessionScore}`} label="pontos" />
           <Stat value={`${potentialScore}`} label="vale agora" />
           <div className="flex flex-col">
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 font-mono text-xl font-semibold leading-none",
+                "inline-flex items-center gap-1 font-mono text-base font-semibold leading-none sm:gap-1.5 sm:text-xl",
                 inDecay && status === "playing"
                   ? "text-destructive"
                   : "text-foreground",
@@ -361,7 +361,7 @@ export function BorderGame() {
               <Timer className="h-4 w-4" />
               {formatTimer(elapsed)}
             </span>
-            <span className="mt-1 text-xs text-muted-foreground">
+            <span className="mt-1 hidden text-xs text-muted-foreground sm:block">
               {status !== "playing"
                 ? "rodada encerrada"
                 : inDecay
@@ -375,9 +375,9 @@ export function BorderGame() {
 
       <HintSteps currentLevel={hintLevel} status={status} />
 
-      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        <div className="relative h-full min-h-[42dvh] min-w-0 flex-1 overflow-hidden bg-secondary/40 lg:min-h-0">
-          <div className="absolute inset-0 box-border p-4">
+      <div className="flex min-h-0 flex-none flex-col lg:flex-1 lg:flex-row">
+        <div className="relative h-[38dvh] min-h-[260px] min-w-0 flex-none overflow-hidden bg-secondary/40 lg:h-full lg:min-h-0 lg:flex-1">
+          <div className="absolute inset-0 box-border p-2 sm:p-4">
             <BorderMap
               key={border.id}
               geo={geo}
@@ -387,7 +387,7 @@ export function BorderGame() {
             />
           </div>
 
-          <div className="pointer-events-none absolute bottom-4 left-4 z-20 max-w-[min(22rem,calc(100%-2rem))] space-y-2">
+          <div className="pointer-events-none absolute bottom-2 left-2 z-20 max-w-[min(22rem,calc(100%-1rem))] space-y-1.5 sm:bottom-4 sm:left-4 sm:space-y-2">
             <div className="rounded-md border border-border bg-card/90 px-3 py-2 text-xs text-muted-foreground backdrop-blur">
               <p className="font-medium text-foreground">{HINT_LABELS[hintLevel]}</p>
             </div>
@@ -412,8 +412,8 @@ export function BorderGame() {
           </div>
         </div>
 
-        <aside className="flex max-h-[52dvh] w-full shrink-0 flex-col overflow-hidden border-t border-border bg-card lg:max-h-none lg:h-full lg:w-[380px] lg:border-l lg:border-t-0">
-          <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5">
+        <aside className="flex w-full shrink-0 flex-col border-t border-border bg-card lg:h-full lg:w-[380px] lg:overflow-hidden lg:border-l lg:border-t-0">
+          <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 pb-[max(1rem,env(safe-area-inset-bottom))] lg:gap-4 lg:overflow-y-auto lg:p-5">
             <div>
               <h2 className="text-sm font-semibold text-foreground">Seu chute</h2>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -480,26 +480,26 @@ export function BorderGame() {
 
             {status === "playing" ? (
               <div className="flex flex-col gap-2">
-                <Button type="button" size="lg" className="w-full" onClick={submitGuess}>
+                <Button type="button" size="lg" className="h-11 w-full lg:h-9" onClick={submitGuess}>
                   Confirmar chute
                 </Button>
                 <div className="flex gap-2">
                   <Button
                     type="button"
                     variant="outline"
-                    className="flex-1"
+                    className="h-11 flex-1 lg:h-8"
                     disabled={!canRevealMore(hintLevel)}
                     onClick={revealHint}
                   >
                     <Lightbulb className="h-4 w-4" />
                     Liberar dica
                   </Button>
-                  <Button type="button" variant="ghost" onClick={giveUp}>
+                  <Button type="button" variant="ghost" className="h-11 lg:h-8" onClick={giveUp}>
                     Desistir
                   </Button>
                 </div>
                 {!canRevealMore(hintLevel) && (
-                  <Button type="button" variant="destructive" className="w-full" onClick={revealHint}>
+                  <Button type="button" variant="destructive" className="h-11 w-full lg:h-8" onClick={revealHint}>
                     Não sei — 0 pontos
                   </Button>
                 )}
@@ -517,7 +517,7 @@ export function BorderGame() {
                 <p className="text-xs text-muted-foreground">
                   {border.a.name} ↔ {border.b.name}
                 </p>
-                <Button type="button" size="lg" className="w-full" onClick={goNext}>
+                <Button type="button" size="lg" className="h-11 w-full lg:h-9" onClick={goNext}>
                   <RotateCcw className="h-4 w-4" />
                   {isLastRound ? "Ver resultado" : "Próxima fronteira"}
                 </Button>
@@ -531,9 +531,11 @@ export function BorderGame() {
               stateUf={state.uf}
             />
 
-            <div className="mt-auto space-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
-              <p className="font-medium text-foreground">Pontuação</p>
-              <ul className="space-y-1">
+            <details className="mt-auto border-t border-border pt-3 text-xs text-muted-foreground lg:space-y-2 lg:pt-4" open>
+              <summary className="cursor-pointer font-medium text-foreground lg:pointer-events-none">
+                Pontuação e regras
+              </summary>
+              <ul className="mt-2 space-y-1">
                 <li>1000 — só o risco</li>
                 <li>800 — + silhueta dos municípios</li>
                 <li>700 — + região</li>
@@ -547,7 +549,7 @@ export function BorderGame() {
                   dica, o step avança sozinho.
                 </li>
               </ul>
-            </div>
+            </details>
           </div>
         </aside>
       </div>
@@ -571,7 +573,7 @@ function FinishedScreen({
   const avg = totalRounds > 0 ? Math.round(totalScore / totalRounds) : 0
 
   return (
-    <div className="relative flex h-dvh flex-col items-center justify-center gap-6 bg-background px-5">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center gap-6 overflow-y-auto bg-background px-4 py-16">
       <div className="absolute right-4 top-4">
         <ThemeToggle />
       </div>
@@ -642,10 +644,10 @@ function UnlockedHints({
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col">
-      <span className="font-mono text-xl font-semibold leading-none text-foreground">
+      <span className="font-mono text-base font-semibold leading-none text-foreground sm:text-xl">
         {value}
       </span>
-      <span className="mt-1 text-xs text-muted-foreground">{label}</span>
+      <span className="mt-1 text-[10px] text-muted-foreground sm:text-xs">{label}</span>
     </div>
   )
 }
@@ -691,7 +693,7 @@ function ChoicePicker({
               disabled={disabled || taken}
               onClick={() => onChange(opt.name)}
               className={cn(
-                "rounded-lg border px-3 py-2 text-left text-sm transition-colors",
+                "min-h-11 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
                 selected
                   ? "text-foreground"
                   : "border-border bg-card text-foreground hover:bg-secondary",
@@ -751,7 +753,7 @@ function MuniPicker({
         {label}
       </label>
       {value ? (
-        <div className="flex h-9 items-center justify-between rounded-lg border border-border bg-secondary/40 px-3">
+        <div className="flex h-11 items-center justify-between rounded-lg border border-border bg-secondary/40 px-3 lg:h-9">
           <span className="truncate text-sm text-foreground">{value}</span>
           {!disabled && (
             <button
@@ -779,7 +781,7 @@ function MuniPicker({
             }}
             onFocus={() => setOpen(true)}
             placeholder="Buscar município…"
-            className="pl-9"
+            className="h-11 pl-9 lg:h-8"
           />
           {open && results.length > 0 && (
             <ul className="absolute z-30 mt-1 max-h-48 w-full overflow-auto rounded-md border border-border bg-popover shadow-md">

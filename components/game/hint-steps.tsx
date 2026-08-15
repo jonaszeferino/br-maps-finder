@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react"
 import {
+  HINT_LABELS,
   HINT_STEP_SHORT,
   HINT_STEPS,
   SCORE_BY_HINT,
@@ -15,12 +16,52 @@ type Props = {
 }
 
 export function HintSteps({ currentLevel, status }: Props) {
+  const total = HINT_STEPS.length
+  const position = HINT_STEPS.indexOf(currentLevel) + 1
+
   return (
     <nav
       aria-label="Progresso das dicas"
-      className="w-full overflow-x-auto border-b border-border bg-card px-4 py-3"
+      className="w-full shrink-0 border-b border-border bg-card"
     >
-      <ol className="mx-auto flex min-w-[36rem] max-w-4xl items-start justify-between gap-1">
+      <div className="px-3 py-2.5 sm:hidden">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="min-w-0 truncate text-sm font-medium text-foreground">
+            <span className="font-mono text-xs text-muted-foreground">
+              {position}/{total}
+            </span>{" "}
+            {HINT_LABELS[currentLevel]}
+          </p>
+          <span
+            className={cn(
+              "shrink-0 font-mono text-sm font-semibold tabular-nums",
+              status === "lost" ? "text-muted-foreground" : "text-primary",
+            )}
+          >
+            {SCORE_BY_HINT[currentLevel]}
+          </span>
+        </div>
+
+        <div className="mt-2 flex gap-1" aria-hidden>
+          {HINT_STEPS.map((level) => (
+            <span
+              key={level}
+              className={cn(
+                "h-1.5 flex-1 rounded-full transition-colors",
+                status === "lost" && level <= currentLevel
+                  ? "bg-muted-foreground/40"
+                  : level < currentLevel
+                    ? "bg-primary/50"
+                    : level === currentLevel
+                      ? "bg-primary"
+                      : "bg-border",
+              )}
+            />
+          ))}
+        </div>
+      </div>
+
+      <ol className="mx-auto hidden max-w-4xl items-start justify-between px-4 py-3 sm:flex">
         {HINT_STEPS.map((level, index) => {
           const unlocked = level <= currentLevel
           const done = level < currentLevel || status === "won"
@@ -55,9 +96,7 @@ export function HintSteps({ currentLevel, status }: Props) {
                 )}
                 aria-current={active ? "step" : undefined}
               >
-                {done && status === "won" ? (
-                  <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-                ) : done && status === "playing" ? (
+                {done && status !== "lost" ? (
                   <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                 ) : (
                   index + 1
@@ -66,7 +105,7 @@ export function HintSteps({ currentLevel, status }: Props) {
 
               <span
                 className={cn(
-                  "mt-1.5 text-center text-[10px] font-medium leading-tight sm:text-xs",
+                  "mt-1.5 text-center text-xs font-medium leading-tight",
                   unlocked && status !== "lost"
                     ? "text-foreground"
                     : "text-muted-foreground",

@@ -45,12 +45,12 @@ export function StartMenu({ borderCount, onStart }: Props) {
 
   return (
     <div className="relative flex h-dvh flex-col overflow-y-auto bg-background">
-      <div className="absolute right-4 top-4 z-10">
+      <div className="fixed right-3 top-3 z-10 sm:right-4 sm:top-4">
         <ThemeToggle />
       </div>
-      <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center gap-8 px-5 py-10">
+      <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center gap-5 px-4 py-16 sm:gap-8 sm:px-5 sm:py-10">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground sm:mb-4 sm:h-12 sm:w-12">
             <MapPin className="h-6 w-6" />
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
@@ -70,6 +70,8 @@ export function StartMenu({ borderCount, onStart }: Props) {
             onChange={(e) => setPlayerName(e.target.value)}
             placeholder="Como quer aparecer no ranking"
             maxLength={24}
+            className="h-11"
+            autoComplete="nickname"
           />
         </div>
 
@@ -84,7 +86,7 @@ export function StartMenu({ borderCount, onStart }: Props) {
                 type="button"
                 onClick={() => setRounds(n)}
                 className={cn(
-                  "rounded-lg border py-3 font-mono text-sm font-semibold transition-colors",
+                  "min-h-11 rounded-lg border py-3 font-mono text-sm font-semibold transition-colors",
                   rounds === n
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-foreground hover:bg-secondary",
@@ -96,7 +98,7 @@ export function StartMenu({ borderCount, onStart }: Props) {
           </div>
         </div>
 
-        <Button type="button" size="lg" className="w-full" onClick={handleStart}>
+        <Button type="button" size="lg" className="h-11 w-full" onClick={handleStart}>
           Começar partida
         </Button>
 
@@ -105,7 +107,7 @@ export function StartMenu({ borderCount, onStart }: Props) {
           próxima dica, o step avança automaticamente.
         </p>
 
-        <section className="rounded-xl border border-border bg-card p-4">
+        <section className="rounded-xl border border-border bg-card p-3 sm:p-4">
           <div className="mb-3 flex items-center gap-2">
             <Trophy className="h-4 w-4 text-foreground" />
             <h2 className="text-sm font-semibold text-foreground">Ranking</h2>
@@ -115,7 +117,7 @@ export function StartMenu({ borderCount, onStart }: Props) {
               Nenhuma partida ainda. Seja o primeiro!
             </p>
           ) : (
-            <ol className="space-y-2">
+            <ol className="max-h-52 space-y-2 overflow-y-auto pr-1 sm:max-h-none">
               {ranking.map((entry, i) => (
                 <li
                   key={entry.id}

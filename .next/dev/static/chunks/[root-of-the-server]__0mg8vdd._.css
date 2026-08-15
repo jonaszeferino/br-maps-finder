@@ -227,6 +227,7 @@
     --font-weight-semibold: 600;
     --tracking-tight: -.025em;
     --leading-tight: 1.25;
+    --leading-snug: 1.375;
     --radius-md: calc(var(--radius) * .8);
     --animate-spin: spin 1s linear infinite;
     --default-transition-duration: .15s;
@@ -661,6 +662,10 @@
     margin-left: var(--spacing);
   }
 
+  .ml-2 {
+    margin-left: calc(var(--spacing) * 2);
+  }
+
   .box-border {
     box-sizing: border-box;
   }
@@ -820,6 +825,10 @@
     min-height: calc(var(--spacing) * 16);
   }
 
+  .min-h-\[5\.5rem\] {
+    min-height: 5.5rem;
+  }
+
   .min-h-\[42dvh\] {
     min-height: 42dvh;
   }
@@ -971,6 +980,10 @@
     cursor: grab;
   }
 
+  .cursor-not-allowed {
+    cursor: not-allowed;
+  }
+
   .cursor-pointer {
     cursor: pointer;
   }
@@ -985,6 +998,10 @@
 
   .resize-none {
     resize: none;
+  }
+
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .grid-cols-3 {
@@ -1196,6 +1213,16 @@
 
   .border-border {
     border-color: var(--border);
+  }
+
+  .border-destructive\/40 {
+    border-color: var(--destructive);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-destructive\/40 {
+      border-color: color-mix(in oklab, var(--destructive) 40%, transparent);
+    }
   }
 
   .border-input {
@@ -1569,6 +1596,11 @@
     line-height: 1;
   }
 
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+
   .leading-tight {
     --tw-leading: var(--leading-tight);
     line-height: var(--leading-tight);
@@ -1648,6 +1680,14 @@
     font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
   }
 
+  .line-through {
+    text-decoration-line: line-through;
+  }
+
+  .no-underline {
+    text-decoration-line: none;
+  }
+
   .underline-offset-4 {
     text-underline-offset: 4px;
   }
@@ -1667,6 +1707,10 @@
 
   .opacity-60 {
     opacity: .6;
+  }
+
+  .opacity-80 {
+    opacity: .8;
   }
 
   .shadow-lg {

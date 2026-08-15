@@ -5,7 +5,6 @@ import type { FeatureCollection, Geometry } from "geojson"
 import { Lightbulb, RotateCcw, Search, Timer, X } from "lucide-react"
 import { BorderMap } from "@/components/game/border-map"
 import { HintSteps } from "@/components/game/hint-steps"
-import { StartMenu } from "@/components/game/start-menu"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -40,19 +39,23 @@ import { BRAZIL_REGIONS, getStateByUf } from "@/lib/brazil-states"
 import { cn } from "@/lib/utils"
 
 type Geo = FeatureCollection<Geometry, { id: string; name: string }>
-type Phase = "menu" | "playing" | "finished"
+type Phase = "playing" | "finished"
 
 const UF = "RS"
 
-export function BorderGame() {
+type Props = {
+  playerName: string
+  totalRounds: RoundCount
+  onExitToMenu: () => void
+}
+
+export function BorderGame({ playerName, totalRounds, onExitToMenu }: Props) {
   const [catalog, setCatalog] = useState<BordersCatalog | null>(null)
   const [geo, setGeo] = useState<Geo | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const [phase, setPhase] = useState<Phase>("menu")
-  const [playerName, setPlayerName] = useState("Anônimo")
-  const [totalRounds, setTotalRounds] = useState<RoundCount>(10)
+  const [phase, setPhase] = useState<Phase>("playing")
   const [roundIndex, setRoundIndex] = useState(0)
   const [wonRounds, setWonRounds] = useState(0)
   const [sessionScore, setSessionScore] = useState(0)
@@ -83,7 +86,7 @@ export function BorderGame() {
     [catalog],
   )
 
-  const potentialScore = liveRoundScore(hintLevel, elapsed)
+  const potentialScore = liveRoundScore(scoreForHint(hintLevel), elapsed)
   const penalty = timePenalty(elapsed)
   const inDecay = elapsed >= TIMER_GRACE_SECONDS
 
@@ -119,6 +122,7 @@ export function BorderGame() {
         if (cancelled) return
         setCatalog(borders)
         setGeo(geoData)
+        beginRound(borders)
         setLoading(false)
       } catch (err) {
         console.error(err)
@@ -133,7 +137,7 @@ export function BorderGame() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [beginRound])
 
   // Relógio da rodada
   useEffect(() => {
@@ -152,6 +156,7 @@ export function BorderGame() {
         totalScore: finalScore,
         rounds: totalRounds,
         wonRounds: finalWon,
+        mode: "fronteiras",
       })
       setPhase("finished")
     },
@@ -193,7 +198,7 @@ export function BorderGame() {
   useEffect(() => {
     if (phase !== "playing" || status !== "playing") return
 
-    const current = liveRoundScore(hintLevel, elapsed)
+    const current = liveRoundScore(scoreForHint(hintLevel), elapsed)
     const next = nextHintLevel(hintLevel)
 
     if (next != null) {
@@ -244,7 +249,7 @@ export function BorderGame() {
     }
     const ok = checkGuess(border, guessA, guessB)
     if (ok) {
-      const points = liveRoundScore(hintLevel, elapsed)
+      const points = liveRoundScore(scoreForHint(hintLevel), elapsed)
       endRound("won", points)
       return
     }
@@ -267,27 +272,6 @@ export function BorderGame() {
     }
     setRoundIndex(completed)
     beginRound(catalog, border.id)
-  }
-
-  const startMatch = (opts: { rounds: RoundCount; playerName: string }) => {
-    if (!catalog) return
-    setPlayerName(opts.playerName)
-    setTotalRounds(opts.rounds)
-    setRoundIndex(0)
-    setWonRounds(0)
-    setSessionScore(0)
-    sessionScoreRef.current = 0
-    wonRoundsRef.current = 0
-    setPhase("playing")
-    beginRound(catalog)
-  }
-
-  const backToMenu = () => {
-    setPhase("menu")
-    setBorder(null)
-    setStatus("playing")
-    setFeedback(null)
-    roundStartedAt.current = null
   }
 
   const revealed = status === "won" || status === "lost"
@@ -313,12 +297,6 @@ export function BorderGame() {
     )
   }
 
-  if (phase === "menu") {
-    return (
-      <StartMenu borderCount={catalog.borderCount} onStart={startMatch} />
-    )
-  }
-
   if (phase === "finished") {
     return (
       <FinishedScreen
@@ -326,7 +304,7 @@ export function BorderGame() {
         totalScore={sessionScore}
         totalRounds={totalRounds}
         wonRounds={wonRounds}
-        onMenu={backToMenu}
+        onMenu={onExitToMenu}
       />
     )
   }

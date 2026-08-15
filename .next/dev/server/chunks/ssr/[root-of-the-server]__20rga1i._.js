@@ -76,8 +76,8 @@ var __TURBOPACK__imported__module__$5b$next$5d2f$internal$2f$font$2f$google$2f$g
 ;
 ;
 const metadata = {
-    title: 'Fronteiras — Adivinhe o município',
-    description: 'Jogo de adivinhar fronteiras municipais do Brasil, com dicas progressivas e pontuação decrescente.',
+    title: 'Brasil Guess — Fronteiras e Municípios',
+    description: 'Adivinhe fronteiras e municípios do Brasil com dicas progressivas e pontuação decrescente.',
     generator: 'v0.app'
 };
 const viewport = {

@@ -42,14 +42,12 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$
 ;
 ;
 const UF = "RS";
-function BorderGame() {
+function BorderGame({ playerName, totalRounds, onExitToMenu }) {
     const [catalog, setCatalog] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const [geo, setGeo] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const [loading, setLoading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(true);
     const [error, setError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
-    const [phase, setPhase] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("menu");
-    const [playerName, setPlayerName] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("Anônimo");
-    const [totalRounds, setTotalRounds] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(10);
+    const [phase, setPhase] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("playing");
     const [roundIndex, setRoundIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
     const [wonRounds, setWonRounds] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
     const [sessionScore, setSessionScore] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
@@ -70,7 +68,7 @@ function BorderGame() {
     const munis = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMemo"])(()=>catalog ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$borders$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["municipalityOptionsFromCatalog"])(catalog) : [], [
         catalog
     ]);
-    const potentialScore = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["liveRoundScore"])(hintLevel, elapsed);
+    const potentialScore = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["liveRoundScore"])((0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["scoreForHint"])(hintLevel), elapsed);
     const penalty = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["timePenalty"])(elapsed);
     const inDecay = elapsed >= __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TIMER_GRACE_SECONDS"];
     const beginRound = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])((cat, excludeId)=>{
@@ -105,6 +103,7 @@ function BorderGame() {
                 if (cancelled) return;
                 setCatalog(borders);
                 setGeo(geoData);
+                beginRound(borders);
                 setLoading(false);
             } catch (err) {
                 console.error(err);
@@ -118,7 +117,9 @@ function BorderGame() {
         return ()=>{
             cancelled = true;
         };
-    }, []);
+    }, [
+        beginRound
+    ]);
     // Relógio da rodada
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         if (phase !== "playing" || status !== "playing") return;
@@ -137,7 +138,8 @@ function BorderGame() {
             playerName,
             totalScore: finalScore,
             rounds: totalRounds,
-            wonRounds: finalWon
+            wonRounds: finalWon,
+            mode: "fronteiras"
         });
         setPhase("finished");
     }, [
@@ -171,7 +173,7 @@ function BorderGame() {
     // Se o timer chegar no valor do próximo step, avança a dica sozinho
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         if (phase !== "playing" || status !== "playing") return;
-        const current = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["liveRoundScore"])(hintLevel, elapsed);
+        const current = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["liveRoundScore"])((0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["scoreForHint"])(hintLevel), elapsed);
         const next = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["nextHintLevel"])(hintLevel);
         if (next != null) {
             const threshold = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["scoreForHint"])(next);
@@ -217,7 +219,7 @@ function BorderGame() {
         }
         const ok = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$borders$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["checkGuess"])(border, guessA, guessB);
         if (ok) {
-            const points = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["liveRoundScore"])(hintLevel, elapsed);
+            const points = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["liveRoundScore"])((0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["scoreForHint"])(hintLevel), elapsed);
             endRound("won", points);
             return;
         }
@@ -238,25 +240,6 @@ function BorderGame() {
         setRoundIndex(completed);
         beginRound(catalog, border.id);
     };
-    const startMatch = (opts)=>{
-        if (!catalog) return;
-        setPlayerName(opts.playerName);
-        setTotalRounds(opts.rounds);
-        setRoundIndex(0);
-        setWonRounds(0);
-        setSessionScore(0);
-        sessionScoreRef.current = 0;
-        wonRoundsRef.current = 0;
-        setPhase("playing");
-        beginRound(catalog);
-    };
-    const backToMenu = ()=>{
-        setPhase("menu");
-        setBorder(null);
-        setStatus("playing");
-        setFeedback(null);
-        roundStartedAt.current = null;
-    };
     const revealed = status === "won" || status === "lost";
     const isLastRound = roundIndex + 1 >= totalRounds;
     if (loading) {
@@ -269,7 +252,7 @@ function BorderGame() {
                         className: "h-8 w-8 animate-spin rounded-full border-2 border-border border-t-primary"
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 300,
+                        lineNumber: 285,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -277,18 +260,18 @@ function BorderGame() {
                         children: "Carregando fronteiras do RS…"
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 301,
+                        lineNumber: 286,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 299,
+                lineNumber: 284,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/game/border-game.tsx",
-            lineNumber: 298,
+            lineNumber: 283,
             columnNumber: 7
         }, this);
     }
@@ -301,7 +284,7 @@ function BorderGame() {
                     children: "Não foi possível iniciar o jogo."
                 }, void 0, false, {
                     fileName: "[project]/components/game/border-game.tsx",
-                    lineNumber: 310,
+                    lineNumber: 295,
                     columnNumber: 9
                 }, this),
                 error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -309,13 +292,13 @@ function BorderGame() {
                     children: error
                 }, void 0, false, {
                     fileName: "[project]/components/game/border-game.tsx",
-                    lineNumber: 311,
+                    lineNumber: 296,
                     columnNumber: 19
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/game/border-game.tsx",
-            lineNumber: 309,
+            lineNumber: 294,
             columnNumber: 7
         }, this);
     }
@@ -325,7 +308,7 @@ function BorderGame() {
             onStart: startMatch
         }, void 0, false, {
             fileName: "[project]/components/game/border-game.tsx",
-            lineNumber: 318,
+            lineNumber: 303,
             columnNumber: 7
         }, this);
     }
@@ -338,7 +321,7 @@ function BorderGame() {
             onMenu: backToMenu
         }, void 0, false, {
             fileName: "[project]/components/game/border-game.tsx",
-            lineNumber: 324,
+            lineNumber: 309,
             columnNumber: 7
         }, this);
     }
@@ -358,7 +341,7 @@ function BorderGame() {
                                 children: "Fronteiras"
                             }, void 0, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 342,
+                                lineNumber: 327,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -372,13 +355,13 @@ function BorderGame() {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 345,
+                                lineNumber: 330,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 341,
+                        lineNumber: 326,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -389,7 +372,7 @@ function BorderGame() {
                                 label: "pontos"
                             }, void 0, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 350,
+                                lineNumber: 335,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Stat, {
@@ -397,7 +380,7 @@ function BorderGame() {
                                 label: "vale agora"
                             }, void 0, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 351,
+                                lineNumber: 336,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -410,14 +393,14 @@ function BorderGame() {
                                                 className: "h-4 w-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/game/border-game.tsx",
-                                                lineNumber: 361,
+                                                lineNumber: 346,
                                                 columnNumber: 15
                                             }, this),
                                             (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatTimer"])(elapsed)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/game/border-game.tsx",
-                                        lineNumber: 353,
+                                        lineNumber: 338,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -425,30 +408,30 @@ function BorderGame() {
                                         children: status !== "playing" ? "rodada encerrada" : inDecay ? `−${__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TIMER_DECAY_PER_SECOND"]}/s (−${penalty})` : `graça ${Math.max(0, Math.ceil(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$timer$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TIMER_GRACE_SECONDS"] - elapsed))}s`
                                     }, void 0, false, {
                                         fileName: "[project]/components/game/border-game.tsx",
-                                        lineNumber: 364,
+                                        lineNumber: 349,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 352,
+                                lineNumber: 337,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$toggle$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ThemeToggle"], {}, void 0, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 372,
+                                lineNumber: 357,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 349,
+                        lineNumber: 334,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 340,
+                lineNumber: 325,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$game$2f$hint$2d$steps$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HintSteps"], {
@@ -456,7 +439,7 @@ function BorderGame() {
                 status: status
             }, void 0, false, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 376,
+                lineNumber: 361,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -474,12 +457,12 @@ function BorderGame() {
                                     revealed: revealed
                                 }, border.id, false, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 381,
+                                    lineNumber: 366,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 380,
+                                lineNumber: 365,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -492,12 +475,12 @@ function BorderGame() {
                                             children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_LABELS"][hintLevel]
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 392,
+                                            lineNumber: 377,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/game/border-game.tsx",
-                                        lineNumber: 391,
+                                        lineNumber: 376,
                                         columnNumber: 13
                                     }, this),
                                     hintLevel >= 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -513,14 +496,14 @@ function BorderGame() {
                                                         }
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/game/border-game.tsx",
-                                                        lineNumber: 397,
+                                                        lineNumber: 382,
                                                         columnNumber: 19
                                                     }, this),
                                                     "Município A"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/game/border-game.tsx",
-                                                lineNumber: 396,
+                                                lineNumber: 381,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -533,32 +516,32 @@ function BorderGame() {
                                                         }
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/game/border-game.tsx",
-                                                        lineNumber: 404,
+                                                        lineNumber: 389,
                                                         columnNumber: 19
                                                     }, this),
                                                     "Município B"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/game/border-game.tsx",
-                                                lineNumber: 403,
+                                                lineNumber: 388,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/game/border-game.tsx",
-                                        lineNumber: 395,
+                                        lineNumber: 380,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 390,
+                                lineNumber: 375,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 379,
+                        lineNumber: 364,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
@@ -573,7 +556,7 @@ function BorderGame() {
                                             children: "Seu chute"
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 418,
+                                            lineNumber: 403,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -581,13 +564,13 @@ function BorderGame() {
                                             children: hintLevel >= 5 ? "Escolha entre as 3 opções de cada lado. Só vale uma tentativa." : "Digite os dois municípios da fronteira (ordem livre)."
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 419,
+                                            lineNumber: 404,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 417,
+                                    lineNumber: 402,
                                     columnNumber: 13
                                 }, this),
                                 hintLevel >= 5 && mcOptions ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -602,7 +585,7 @@ function BorderGame() {
                                             excludeName: guessB
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 428,
+                                            lineNumber: 413,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ChoicePicker, {
@@ -615,13 +598,13 @@ function BorderGame() {
                                             excludeName: guessA
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 437,
+                                            lineNumber: 422,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 427,
+                                    lineNumber: 412,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                     children: [
@@ -634,7 +617,7 @@ function BorderGame() {
                                             excludeName: guessB
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 449,
+                                            lineNumber: 434,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(MuniPicker, {
@@ -646,13 +629,13 @@ function BorderGame() {
                                             excludeName: guessA
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 457,
+                                            lineNumber: 442,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 448,
+                                    lineNumber: 433,
                                     columnNumber: 15
                                 }, this),
                                 feedback && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -660,7 +643,7 @@ function BorderGame() {
                                     children: feedback
                                 }, void 0, false, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 469,
+                                    lineNumber: 454,
                                     columnNumber: 15
                                 }, this),
                                 status === "playing" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -674,7 +657,7 @@ function BorderGame() {
                                             children: "Confirmar chute"
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 483,
+                                            lineNumber: 468,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -691,14 +674,14 @@ function BorderGame() {
                                                             className: "h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/game/border-game.tsx",
-                                                            lineNumber: 494,
+                                                            lineNumber: 479,
                                                             columnNumber: 21
                                                         }, this),
                                                         "Liberar dica"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 487,
+                                                    lineNumber: 472,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -709,13 +692,13 @@ function BorderGame() {
                                                     children: "Desistir"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 497,
+                                                    lineNumber: 482,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 486,
+                                            lineNumber: 471,
                                             columnNumber: 17
                                         }, this),
                                         !(0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["canRevealMore"])(hintLevel) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -726,13 +709,13 @@ function BorderGame() {
                                             children: "Não sei — 0 pontos"
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 502,
+                                            lineNumber: 487,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 482,
+                                    lineNumber: 467,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "flex flex-col gap-2",
@@ -750,13 +733,13 @@ function BorderGame() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 512,
+                                                    lineNumber: 497,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 510,
+                                            lineNumber: 495,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -768,7 +751,7 @@ function BorderGame() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 517,
+                                            lineNumber: 502,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -781,20 +764,20 @@ function BorderGame() {
                                                     className: "h-4 w-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 521,
+                                                    lineNumber: 506,
                                                     columnNumber: 19
                                                 }, this),
                                                 isLastRound ? "Ver resultado" : "Próxima fronteira"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 520,
+                                            lineNumber: 505,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 508,
+                                    lineNumber: 493,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(UnlockedHints, {
@@ -804,7 +787,7 @@ function BorderGame() {
                                     stateUf: state.uf
                                 }, void 0, false, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 527,
+                                    lineNumber: 512,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("details", {
@@ -816,7 +799,7 @@ function BorderGame() {
                                             children: "Pontuação e regras"
                                         }, void 0, false, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 535,
+                                            lineNumber: 520,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -826,49 +809,49 @@ function BorderGame() {
                                                     children: "1000 — só o risco"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 539,
+                                                    lineNumber: 524,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     children: "800 — + silhueta dos municípios"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 540,
+                                                    lineNumber: 525,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     children: "700 — + região"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 541,
+                                                    lineNumber: 526,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     children: "600 — + silhueta do estado"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 542,
+                                                    lineNumber: 527,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     children: "500 — + nome do estado"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 543,
+                                                    lineNumber: 528,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     children: "200 — + 3 opções para cada município"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 544,
+                                                    lineNumber: 529,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     children: "0 — sem acerto"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 545,
+                                                    lineNumber: 530,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
@@ -882,42 +865,42 @@ function BorderGame() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/game/border-game.tsx",
-                                                    lineNumber: 546,
+                                                    lineNumber: 531,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/game/border-game.tsx",
-                                            lineNumber: 538,
+                                            lineNumber: 523,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 534,
+                                    lineNumber: 519,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/game/border-game.tsx",
-                            lineNumber: 416,
+                            lineNumber: 401,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 415,
+                        lineNumber: 400,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 378,
+                lineNumber: 363,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/game/border-game.tsx",
-        lineNumber: 339,
+        lineNumber: 324,
         columnNumber: 5
     }, this);
 }
@@ -930,12 +913,12 @@ function FinishedScreen({ playerName, totalScore, totalRounds, wonRounds, onMenu
                 className: "absolute right-4 top-4",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$toggle$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ThemeToggle"], {}, void 0, false, {
                     fileName: "[project]/components/game/border-game.tsx",
-                    lineNumber: 578,
+                    lineNumber: 563,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 577,
+                lineNumber: 562,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -946,7 +929,7 @@ function FinishedScreen({ playerName, totalScore, totalRounds, wonRounds, onMenu
                         children: "Partida encerrada"
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 581,
+                        lineNumber: 566,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -954,7 +937,7 @@ function FinishedScreen({ playerName, totalScore, totalRounds, wonRounds, onMenu
                         children: playerName
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 582,
+                        lineNumber: 567,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -965,7 +948,7 @@ function FinishedScreen({ playerName, totalScore, totalRounds, wonRounds, onMenu
                                 label: "pontos"
                             }, void 0, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 584,
+                                lineNumber: 569,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Stat, {
@@ -973,7 +956,7 @@ function FinishedScreen({ playerName, totalScore, totalRounds, wonRounds, onMenu
                                 label: "acertos"
                             }, void 0, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 585,
+                                lineNumber: 570,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Stat, {
@@ -981,13 +964,13 @@ function FinishedScreen({ playerName, totalScore, totalRounds, wonRounds, onMenu
                                 label: "média/rodada"
                             }, void 0, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 586,
+                                lineNumber: 571,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 583,
+                        lineNumber: 568,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -998,19 +981,19 @@ function FinishedScreen({ playerName, totalScore, totalRounds, wonRounds, onMenu
                         children: "Voltar ao início"
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 588,
+                        lineNumber: 573,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 580,
+                lineNumber: 565,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/game/border-game.tsx",
-        lineNumber: 576,
+        lineNumber: 561,
         columnNumber: 5
     }, this);
 }
@@ -1059,7 +1042,7 @@ function UnlockedHints({ hintLevel, regionName, stateName, stateUf }) {
                 children: "Dicas liberadas"
             }, void 0, false, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 629,
+                lineNumber: 614,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -1075,7 +1058,7 @@ function UnlockedHints({ hintLevel, regionName, stateName, stateUf }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 633,
+                                lineNumber: 618,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1083,24 +1066,24 @@ function UnlockedHints({ hintLevel, regionName, stateName, stateUf }) {
                                 children: item.value
                             }, void 0, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 636,
+                                lineNumber: 621,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, item.label, true, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 632,
+                        lineNumber: 617,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 630,
+                lineNumber: 615,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/game/border-game.tsx",
-        lineNumber: 628,
+        lineNumber: 613,
         columnNumber: 5
     }, this);
 }
@@ -1113,7 +1096,7 @@ function Stat({ value, label }) {
                 children: value
             }, void 0, false, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 647,
+                lineNumber: 632,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1121,13 +1104,13 @@ function Stat({ value, label }) {
                 children: label
             }, void 0, false, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 650,
+                lineNumber: 635,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/game/border-game.tsx",
-        lineNumber: 646,
+        lineNumber: 631,
         columnNumber: 5
     }, this);
 }
@@ -1146,14 +1129,14 @@ function ChoicePicker({ label, accent, value, onChange, options, disabled, exclu
                         "aria-hidden": true
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 677,
+                        lineNumber: 662,
                         columnNumber: 9
                     }, this),
                     label
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 676,
+                lineNumber: 661,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1173,19 +1156,19 @@ function ChoicePicker({ label, accent, value, onChange, options, disabled, exclu
                         children: opt.name
                     }, opt.id, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 690,
+                        lineNumber: 675,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 684,
+                lineNumber: 669,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/game/border-game.tsx",
-        lineNumber: 675,
+        lineNumber: 660,
         columnNumber: 5
     }, this);
 }
@@ -1213,7 +1196,7 @@ function MuniPicker({ label, value, onChange, options, disabled, excludeName }) 
                 children: label
             }, void 0, false, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 752,
+                lineNumber: 737,
                 columnNumber: 7
             }, this),
             value ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1224,7 +1207,7 @@ function MuniPicker({ label, value, onChange, options, disabled, excludeName }) 
                         children: value
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 757,
+                        lineNumber: 742,
                         columnNumber: 11
                     }, this),
                     !disabled && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1239,18 +1222,18 @@ function MuniPicker({ label, value, onChange, options, disabled, excludeName }) 
                             className: "h-4 w-4"
                         }, void 0, false, {
                             fileName: "[project]/components/game/border-game.tsx",
-                            lineNumber: 768,
+                            lineNumber: 753,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 759,
+                        lineNumber: 744,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 756,
+                lineNumber: 741,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "relative",
@@ -1259,7 +1242,7 @@ function MuniPicker({ label, value, onChange, options, disabled, excludeName }) 
                         className: "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 774,
+                        lineNumber: 759,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -1274,7 +1257,7 @@ function MuniPicker({ label, value, onChange, options, disabled, excludeName }) 
                         className: "h-11 pl-9 lg:h-8"
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 775,
+                        lineNumber: 760,
                         columnNumber: 11
                     }, this),
                     open && results.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -1291,29 +1274,29 @@ function MuniPicker({ label, value, onChange, options, disabled, excludeName }) 
                                     children: r.name
                                 }, void 0, false, {
                                     fileName: "[project]/components/game/border-game.tsx",
-                                    lineNumber: 790,
+                                    lineNumber: 775,
                                     columnNumber: 19
                                 }, this)
                             }, r.id, false, {
                                 fileName: "[project]/components/game/border-game.tsx",
-                                lineNumber: 789,
+                                lineNumber: 774,
                                 columnNumber: 17
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/components/game/border-game.tsx",
-                        lineNumber: 787,
+                        lineNumber: 772,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/game/border-game.tsx",
-                lineNumber: 773,
+                lineNumber: 758,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/game/border-game.tsx",
-        lineNumber: 751,
+        lineNumber: 736,
         columnNumber: 5
     }, this);
 }
@@ -1761,9 +1744,16 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$
 ;
 ;
 ;
-function HintSteps({ currentLevel, status }) {
-    const total = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_STEPS"].length;
-    const position = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_STEPS"].indexOf(currentLevel) + 1;
+const DEFAULT_CONFIG = {
+    steps: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_STEPS"],
+    labels: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_LABELS"],
+    shortLabels: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_STEP_SHORT"],
+    scores: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SCORE_BY_HINT"]
+};
+function HintSteps({ currentLevel, status, config = DEFAULT_CONFIG }) {
+    const { steps, labels, shortLabels, scores } = config;
+    const total = steps.length;
+    const position = steps.indexOf(currentLevel) + 1;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
         "aria-label": "Progresso das dicas",
         className: "w-full shrink-0 border-b border-border bg-card",
@@ -1786,60 +1776,60 @@ function HintSteps({ currentLevel, status }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/game/hint-steps.tsx",
-                                        lineNumber: 30,
+                                        lineNumber: 50,
                                         columnNumber: 13
                                     }, this),
                                     " ",
-                                    __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_LABELS"][currentLevel]
+                                    labels[currentLevel]
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/game/hint-steps.tsx",
-                                lineNumber: 29,
+                                lineNumber: 49,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("shrink-0 font-mono text-sm font-semibold tabular-nums", status === "lost" ? "text-muted-foreground" : "text-primary"),
-                                children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SCORE_BY_HINT"][currentLevel]
+                                children: scores[currentLevel]
                             }, void 0, false, {
                                 fileName: "[project]/components/game/hint-steps.tsx",
-                                lineNumber: 35,
+                                lineNumber: 55,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/game/hint-steps.tsx",
-                        lineNumber: 28,
+                        lineNumber: 48,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "mt-2 flex gap-1",
                         "aria-hidden": true,
-                        children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_STEPS"].map((level)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        children: steps.map((level)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("h-1.5 flex-1 rounded-full transition-colors", status === "lost" && level <= currentLevel ? "bg-muted-foreground/40" : level < currentLevel ? "bg-primary/50" : level === currentLevel ? "bg-primary" : "bg-border")
                             }, level, false, {
                                 fileName: "[project]/components/game/hint-steps.tsx",
-                                lineNumber: 47,
+                                lineNumber: 67,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/components/game/hint-steps.tsx",
-                        lineNumber: 45,
+                        lineNumber: 65,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/game/hint-steps.tsx",
-                lineNumber: 27,
+                lineNumber: 47,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ol", {
                 className: "mx-auto hidden max-w-4xl items-start justify-between px-4 py-3 sm:flex",
-                children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_STEPS"].map((level, index)=>{
+                children: steps.map((level, index)=>{
                     const unlocked = level <= currentLevel;
                     const done = level < currentLevel || status === "won";
                     const active = level === currentLevel && status === "playing";
                     const locked = level > currentLevel;
-                    const isLast = index === __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_STEPS"].length - 1;
+                    const isLast = index === steps.length - 1;
                     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                         className: "relative flex flex-1 flex-col items-center",
                         children: [
@@ -1848,7 +1838,7 @@ function HintSteps({ currentLevel, status }) {
                                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute top-3 left-[calc(50%+0.85rem)] right-[calc(-50%+0.85rem)] h-0.5", level < currentLevel || status === "won" ? "bg-primary" : "bg-border")
                             }, void 0, false, {
                                 fileName: "[project]/components/game/hint-steps.tsx",
-                                lineNumber: 75,
+                                lineNumber: 95,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1859,46 +1849,46 @@ function HintSteps({ currentLevel, status }) {
                                     strokeWidth: 2.5
                                 }, void 0, false, {
                                     fileName: "[project]/components/game/hint-steps.tsx",
-                                    lineNumber: 100,
+                                    lineNumber: 120,
                                     columnNumber: 19
                                 }, this) : index + 1
-                            }, void 0, false, {
-                                fileName: "[project]/components/game/hint-steps.tsx",
-                                lineNumber: 86,
-                                columnNumber: 15
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("mt-1.5 text-center text-xs font-medium leading-tight", unlocked && status !== "lost" ? "text-foreground" : "text-muted-foreground"),
-                                children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HINT_STEP_SHORT"][level]
                             }, void 0, false, {
                                 fileName: "[project]/components/game/hint-steps.tsx",
                                 lineNumber: 106,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("font-mono text-[10px] tabular-nums", active ? "text-primary" : "text-muted-foreground"),
-                                children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SCORE_BY_HINT"][level]
+                                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("mt-1.5 text-center text-xs font-medium leading-tight", unlocked && status !== "lost" ? "text-foreground" : "text-muted-foreground"),
+                                children: shortLabels[level]
                             }, void 0, false, {
                                 fileName: "[project]/components/game/hint-steps.tsx",
-                                lineNumber: 116,
+                                lineNumber: 126,
+                                columnNumber: 15
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$3$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("font-mono text-[10px] tabular-nums", active ? "text-primary" : "text-muted-foreground"),
+                                children: scores[level]
+                            }, void 0, false, {
+                                fileName: "[project]/components/game/hint-steps.tsx",
+                                lineNumber: 136,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, level, true, {
                         fileName: "[project]/components/game/hint-steps.tsx",
-                        lineNumber: 73,
+                        lineNumber: 93,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/components/game/hint-steps.tsx",
-                lineNumber: 64,
+                lineNumber: 84,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/game/hint-steps.tsx",
-        lineNumber: 23,
+        lineNumber: 43,
         columnNumber: 5
     }, this);
 }
@@ -2813,29 +2803,34 @@ const ROUND_OPTIONS = [
     20,
     30
 ];
-const STORAGE_KEY = "fronteiras-ranking-v1";
+const STORAGE_KEYS = {
+    fronteiras: "fronteiras-ranking-v1",
+    municipios: "municipios-ranking-v1"
+};
 const MAX_ENTRIES = 50;
-function loadRanking() {
+function loadRanking(mode = "fronteiras") {
     if ("TURBOPACK compile-time truthy", 1) return [];
     //TURBOPACK unreachable
     ;
 }
 function saveRankingEntry(entry) {
+    const mode = entry.mode ?? "fronteiras";
     const full = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         playerName: entry.playerName.trim() || "Anônimo",
         totalScore: entry.totalScore,
         rounds: entry.rounds,
         wonRounds: entry.wonRounds,
+        mode,
         average: entry.average ?? (entry.rounds > 0 ? Math.round(entry.totalScore / entry.rounds) : 0),
         createdAt: new Date().toISOString()
     };
     const next = [
         full,
-        ...loadRanking()
+        ...loadRanking(mode)
     ].sort(compareRanking).slice(0, MAX_ENTRIES);
     try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.localStorage.setItem(STORAGE_KEYS[mode], JSON.stringify(next));
     } catch  {
     // ignore quota
     }
@@ -2851,7 +2846,7 @@ function compareRanking(a, b) {
 "[project]/lib/game/timer.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
 
-__turbopack_context__.s([
+/** Segundos sem perda de pontos após o início da rodada ou de cada nova dica. */ __turbopack_context__.s([
     "TIMER_DECAY_PER_SECOND",
     ()=>TIMER_DECAY_PER_SECOND,
     "TIMER_GRACE_SECONDS",
@@ -2863,16 +2858,14 @@ __turbopack_context__.s([
     "timePenalty",
     ()=>timePenalty
 ]);
-var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/game/hints.ts [app-ssr] (ecmascript)");
-;
 const TIMER_GRACE_SECONDS = 5;
 const TIMER_DECAY_PER_SECOND = 10;
 function timePenalty(elapsedSeconds) {
     const over = Math.max(0, Math.floor(elapsedSeconds) - TIMER_GRACE_SECONDS);
     return over * TIMER_DECAY_PER_SECOND;
 }
-function liveRoundScore(hintLevel, elapsedSeconds) {
-    return Math.max(0, (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$game$2f$hints$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["scoreForHint"])(hintLevel) - timePenalty(elapsedSeconds));
+function liveRoundScore(baseScore, elapsedSeconds) {
+    return Math.max(0, baseScore - timePenalty(elapsedSeconds));
 }
 function formatTimer(elapsedSeconds) {
     const s = Math.max(0, Math.floor(elapsedSeconds));

@@ -10,14 +10,34 @@ import {
 import type { HintLevel } from "@/lib/game/types"
 import { cn } from "@/lib/utils"
 
+export type HintStepsConfig = {
+  steps: HintLevel[]
+  labels: Record<HintLevel, string>
+  shortLabels: Record<HintLevel, string>
+  scores: Record<HintLevel, number>
+}
+
+const DEFAULT_CONFIG: HintStepsConfig = {
+  steps: HINT_STEPS,
+  labels: HINT_LABELS,
+  shortLabels: HINT_STEP_SHORT,
+  scores: SCORE_BY_HINT,
+}
+
 type Props = {
   currentLevel: HintLevel
   status: "playing" | "won" | "lost"
+  config?: HintStepsConfig
 }
 
-export function HintSteps({ currentLevel, status }: Props) {
-  const total = HINT_STEPS.length
-  const position = HINT_STEPS.indexOf(currentLevel) + 1
+export function HintSteps({
+  currentLevel,
+  status,
+  config = DEFAULT_CONFIG,
+}: Props) {
+  const { steps, labels, shortLabels, scores } = config
+  const total = steps.length
+  const position = steps.indexOf(currentLevel) + 1
 
   return (
     <nav
@@ -30,7 +50,7 @@ export function HintSteps({ currentLevel, status }: Props) {
             <span className="font-mono text-xs text-muted-foreground">
               {position}/{total}
             </span>{" "}
-            {HINT_LABELS[currentLevel]}
+            {labels[currentLevel]}
           </p>
           <span
             className={cn(
@@ -38,12 +58,12 @@ export function HintSteps({ currentLevel, status }: Props) {
               status === "lost" ? "text-muted-foreground" : "text-primary",
             )}
           >
-            {SCORE_BY_HINT[currentLevel]}
+            {scores[currentLevel]}
           </span>
         </div>
 
         <div className="mt-2 flex gap-1" aria-hidden>
-          {HINT_STEPS.map((level) => (
+          {steps.map((level) => (
             <span
               key={level}
               className={cn(
@@ -62,12 +82,12 @@ export function HintSteps({ currentLevel, status }: Props) {
       </div>
 
       <ol className="mx-auto hidden max-w-4xl items-start justify-between px-4 py-3 sm:flex">
-        {HINT_STEPS.map((level, index) => {
+        {steps.map((level, index) => {
           const unlocked = level <= currentLevel
           const done = level < currentLevel || status === "won"
           const active = level === currentLevel && status === "playing"
           const locked = level > currentLevel
-          const isLast = index === HINT_STEPS.length - 1
+          const isLast = index === steps.length - 1
 
           return (
             <li key={level} className="relative flex flex-1 flex-col items-center">
@@ -111,7 +131,7 @@ export function HintSteps({ currentLevel, status }: Props) {
                     : "text-muted-foreground",
                 )}
               >
-                {HINT_STEP_SHORT[level]}
+                {shortLabels[level]}
               </span>
               <span
                 className={cn(
@@ -119,7 +139,7 @@ export function HintSteps({ currentLevel, status }: Props) {
                   active ? "text-primary" : "text-muted-foreground",
                 )}
               >
-                {SCORE_BY_HINT[level]}
+                {scores[level]}
               </span>
             </li>
           )

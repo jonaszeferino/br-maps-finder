@@ -1,5 +1,5 @@
-import { BorderGame } from "@/components/game/border-game"
+import { GameApp } from "@/components/game/game-app"
 
 export default function Page() {
-  return <BorderGame />
+  return <GameApp />
 }

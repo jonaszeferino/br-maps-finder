@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Fronteiras — Adivinhe o município',
+  title: 'Brasil Guess — Fronteiras e Municípios',
   description:
-    'Jogo de adivinhar fronteiras municipais do Brasil, com dicas progressivas e pontuação decrescente.',
+    'Adivinhe fronteiras e municípios do Brasil com dicas progressivas e pontuação decrescente.',
   generator: 'v0.app',
 }
 

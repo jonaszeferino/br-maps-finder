@@ -1,10 +1,15 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { MapPin, Trophy } from "lucide-react"
+import { MapPin, Shapes, Trophy } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ThemeToggle } from "@/components/theme-toggle"
+import {
+  GAME_MODE_DESCRIPTIONS,
+  GAME_MODE_LABELS,
+  type GameMode,
+} from "@/lib/game/modes"
 import {
   ROUND_OPTIONS,
   loadRanking,
@@ -15,16 +20,29 @@ import { cn } from "@/lib/utils"
 
 type Props = {
   borderCount: number
-  onStart: (opts: { rounds: RoundCount; playerName: string }) => void
+  municipalityCount: number
+  onStart: (opts: {
+    mode: GameMode
+    rounds: RoundCount
+    playerName: string
+  }) => void
 }
 
-export function StartMenu({ borderCount, onStart }: Props) {
+export function StartMenu({
+  borderCount,
+  municipalityCount,
+  onStart,
+}: Props) {
+  const [mode, setMode] = useState<GameMode>("fronteiras")
   const [rounds, setRounds] = useState<RoundCount>(10)
   const [playerName, setPlayerName] = useState("")
   const [ranking, setRanking] = useState<RankingEntry[]>([])
 
   useEffect(() => {
-    setRanking(loadRanking().slice(0, 10))
+    setRanking(loadRanking(mode).slice(0, 10))
+  }, [mode])
+
+  useEffect(() => {
     try {
       const saved = window.localStorage.getItem("fronteiras-player-name")
       if (saved) setPlayerName(saved)
@@ -40,7 +58,7 @@ export function StartMenu({ borderCount, onStart }: Props) {
     } catch {
       // ignore
     }
-    onStart({ rounds, playerName: name })
+    onStart({ mode, rounds, playerName: name })
   }
 
   return (
@@ -54,11 +72,58 @@ export function StartMenu({ borderCount, onStart }: Props) {
             <MapPin className="h-6 w-6" />
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Fronteiras
+            Brasil Guess
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Adivinhe os dois municípios pela fronteira · {borderCount} no RS
+            Escolha o modo e adivinhe o mapa do RS
           </p>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-muted-foreground">Modo</p>
+          <div className="grid grid-cols-2 gap-2">
+            {(
+              [
+                {
+                  id: "fronteiras" as const,
+                  icon: Shapes,
+                  meta: `${borderCount} fronteiras`,
+                },
+                {
+                  id: "municipios" as const,
+                  icon: MapPin,
+                  meta: `${municipalityCount} municípios`,
+                },
+              ] as const
+            ).map((item) => {
+              const Icon = item.icon
+              const selected = mode === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setMode(item.id)}
+                  className={cn(
+                    "flex min-h-[5.5rem] flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors",
+                    selected
+                      ? "border-primary bg-primary/10 text-foreground"
+                      : "border-border bg-card text-foreground hover:bg-secondary",
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span className="text-sm font-semibold">
+                    {GAME_MODE_LABELS[item.id]}
+                  </span>
+                  <span className="text-[11px] leading-snug text-muted-foreground">
+                    {GAME_MODE_DESCRIPTIONS[item.id]}
+                  </span>
+                  <span className="font-mono text-[10px] text-muted-foreground">
+                    {item.meta}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         <div className="space-y-2">
@@ -99,7 +164,7 @@ export function StartMenu({ borderCount, onStart }: Props) {
         </div>
 
         <Button type="button" size="lg" className="h-11 w-full" onClick={handleStart}>
-          Começar partida
+          Começar {GAME_MODE_LABELS[mode]}
         </Button>
 
         <p className="text-center text-xs text-muted-foreground">
@@ -110,7 +175,9 @@ export function StartMenu({ borderCount, onStart }: Props) {
         <section className="rounded-xl border border-border bg-card p-3 sm:p-4">
           <div className="mb-3 flex items-center gap-2">
             <Trophy className="h-4 w-4 text-foreground" />
-            <h2 className="text-sm font-semibold text-foreground">Ranking</h2>
+            <h2 className="text-sm font-semibold text-foreground">
+              Ranking · {GAME_MODE_LABELS[mode]}
+            </h2>
           </div>
           {ranking.length === 0 ? (
             <p className="text-xs text-muted-foreground">

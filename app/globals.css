@@ -198,6 +198,16 @@
     linear-gradient(to bottom, color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: radial-gradient(circle at 50% 35%, #000 0, #000 45%, transparent 85%);
+  animation: game-grid-drift 5s linear infinite;
+}
+
+@keyframes game-grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 36px 36px;
+  }
 }
 
 .game-bubble {
@@ -298,7 +308,8 @@
   .game-count-pop,
   .game-loading-bar,
   .game-bubble,
-  .game-poly {
+  .game-poly,
+  .game-home-grid {
     animation: none;
   }
 }

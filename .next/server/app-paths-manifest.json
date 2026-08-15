@@ -1,7 +1,0 @@
-{
-  "/_global-error/page": "app/_global-error/page.js",
-  "/_not-found/page": "app/_not-found/page.js",
-  "/api/file/route": "app/api/file/route.js",
-  "/api/geo/[uf]/route": "app/api/geo/[uf]/route.js",
-  "/page": "app/page.js"
-}

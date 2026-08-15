@@ -1,7 +1,7 @@
-/** Segundos sem perda de pontos após o início da rodada ou de cada nova dica. */
-export const TIMER_GRACE_SECONDS = 5
+/** Segundos imunes a perda de pontos após o início da rodada ou de cada nova dica. */
+export const TIMER_GRACE_SECONDS = 4
 
-/** Pontos perdidos por segundo após a graça, sobre a pontuação da dica atual. */
+/** Pontos perdidos por segundo após o período imune, sobre a pontuação da dica atual. */
 export const TIMER_DECAY_PER_SECOND = 10
 
 export function timePenalty(elapsedSeconds: number): number {

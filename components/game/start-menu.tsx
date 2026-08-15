@@ -5,6 +5,7 @@ import { MapPin, Shapes, Trophy } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { AmbientBackground } from "@/components/game/ambient-background"
 import {
   GAME_MODE_DESCRIPTIONS,
   GAME_MODE_LABELS,
@@ -63,10 +64,11 @@ export function StartMenu({
 
   return (
     <div className="relative flex h-dvh flex-col overflow-y-auto bg-background">
-      <div className="fixed right-3 top-3 z-10 sm:right-4 sm:top-4">
+      <AmbientBackground />
+      <div className="fixed right-3 top-3 z-20 sm:right-4 sm:top-4">
         <ThemeToggle />
       </div>
-      <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center gap-5 px-4 py-16 sm:gap-8 sm:px-5 sm:py-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col justify-center gap-5 px-4 py-16 sm:gap-8 sm:px-5 sm:py-10">
         <div className="text-center">
           <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground sm:mb-4 sm:h-12 sm:w-12">
             <MapPin className="h-6 w-6" />
@@ -105,9 +107,10 @@ export function StartMenu({
                   onClick={() => setMode(item.id)}
                   className={cn(
                     "flex min-h-[5.5rem] flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors",
+                    "backdrop-blur",
                     selected
-                      ? "border-primary bg-primary/10 text-foreground"
-                      : "border-border bg-card text-foreground hover:bg-secondary",
+                      ? "border-primary bg-primary/15 text-foreground"
+                      : "border-border bg-card/75 text-foreground hover:bg-secondary/80",
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -135,7 +138,7 @@ export function StartMenu({
             onChange={(e) => setPlayerName(e.target.value)}
             placeholder="Como quer aparecer no ranking"
             maxLength={24}
-            className="h-11"
+            className="h-11 bg-card/75 backdrop-blur"
             autoComplete="nickname"
           />
         </div>
@@ -151,10 +154,10 @@ export function StartMenu({
                 type="button"
                 onClick={() => setRounds(n)}
                 className={cn(
-                  "min-h-11 rounded-lg border py-3 font-mono text-sm font-semibold transition-colors",
+                  "min-h-11 rounded-lg border py-3 font-mono text-sm font-semibold backdrop-blur transition-colors",
                   rounds === n
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-card text-foreground hover:bg-secondary",
+                    : "border-border bg-card/75 text-foreground hover:bg-secondary/80",
                 )}
               >
                 {n}
@@ -168,11 +171,11 @@ export function StartMenu({
         </Button>
 
         <p className="text-center text-xs text-muted-foreground">
-          A cada dica: 5s de graça, depois −10 pts/s. Se o valor cair até a
+          A cada dica: 4s Imune, depois −10 pts/s. Se o valor cair até a
           próxima dica, o step avança automaticamente.
         </p>
 
-        <section className="rounded-xl border border-border bg-card p-3 sm:p-4">
+        <section className="rounded-xl border border-border bg-card/75 p-3 backdrop-blur sm:p-4">
           <div className="mb-3 flex items-center gap-2">
             <Trophy className="h-4 w-4 text-foreground" />
             <h2 className="text-sm font-semibold text-foreground">

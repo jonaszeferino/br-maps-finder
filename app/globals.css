@@ -184,3 +184,121 @@
     @apply bg-background text-foreground;
   }
 }
+
+.game-transition-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.game-home-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 50% 35%, #000 0, #000 45%, transparent 85%);
+}
+
+.game-bubble {
+  position: absolute;
+  border-radius: 9999px;
+  animation: game-bubble-float var(--bubble-duration, 18s) ease-in-out infinite;
+  animation-delay: var(--bubble-delay, 0s);
+  will-change: transform;
+}
+
+@keyframes game-bubble-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(var(--bubble-x, 18px), calc(var(--bubble-y, -26px)), 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(calc(var(--bubble-x, 18px) * -0.7), calc(var(--bubble-y, -26px) * -0.5), 0)
+      scale(0.94);
+  }
+}
+
+.game-poly {
+  border-radius: 0;
+  animation-name: game-poly-float;
+}
+
+@keyframes game-poly-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translate3d(var(--bubble-x, 18px), var(--bubble-y, -26px), 0)
+      rotate(var(--bubble-spin, 20deg)) scale(1.06);
+  }
+  66% {
+    transform: translate3d(calc(var(--bubble-x, 18px) * -0.7), calc(var(--bubble-y, -26px) * -0.5), 0)
+      rotate(calc(var(--bubble-spin, 20deg) * -1)) scale(0.95);
+  }
+}
+
+.game-radar-ring {
+  animation: game-radar 2.4s ease-out infinite;
+}
+
+.game-radar-delay {
+  animation-delay: 0.8s;
+}
+
+.game-count-pop {
+  animation: game-count-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.game-loading-bar {
+  transform-origin: left;
+  animation: game-loading 3.2s linear forwards;
+}
+
+@keyframes game-radar {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes game-count-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.7) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes game-loading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-radar-ring,
+  .game-count-pop,
+  .game-loading-bar,
+  .game-bubble,
+  .game-poly {
+    animation: none;
+  }
+}

@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react"
 import { BorderGame } from "@/components/game/border-game"
+import { GameTransition } from "@/components/game/game-transition"
 import { MuniGame } from "@/components/game/muni-game"
 import { StartMenu } from "@/components/game/start-menu"
 import type { GameMode } from "@/lib/game/modes"
 import type { RoundCount } from "@/lib/game/ranking"
 
-type Phase = "menu" | "playing"
+type Phase = "menu" | "transition" | "playing"
 type Match = {
   id: number
   mode: GameMode
@@ -83,7 +84,22 @@ export function GameApp() {
           const id = matchSeq + 1
           setMatchSeq(id)
           setMatch({ id, ...opts })
-          setPhase("playing")
+          setPhase("transition")
+        }}
+      />
+    )
+  }
+
+  if (phase === "transition") {
+    return (
+      <GameTransition
+        mode={match.mode}
+        playerName={match.playerName}
+        rounds={match.rounds}
+        onComplete={() => setPhase("playing")}
+        onCancel={() => {
+          setPhase("menu")
+          setMatch(null)
         }}
       />
     )

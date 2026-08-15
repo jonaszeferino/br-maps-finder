@@ -6,6 +6,7 @@ import { Home, Lightbulb, RotateCcw, Search, Timer, X } from "lucide-react"
 import { HintSteps } from "@/components/game/hint-steps"
 import { MuniMap } from "@/components/game/muni-map"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { AmbientBackground } from "@/components/game/ambient-background"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -352,7 +353,7 @@ export function MuniGame({ playerName, totalRounds, onExitToMenu }: Props) {
                 ? "rodada encerrada"
                 : inDecay
                   ? `−${TIMER_DECAY_PER_SECOND}/s (−${penalty})`
-                  : `graça ${Math.max(0, Math.ceil(TIMER_GRACE_SECONDS - elapsed))}s`}
+                  : `Imune ${Math.max(0, Math.ceil(TIMER_GRACE_SECONDS - elapsed))}s`}
             </span>
           </div>
           <ThemeToggle />
@@ -521,7 +522,7 @@ export function MuniGame({ playerName, totalRounds, onExitToMenu }: Props) {
                 <li>200 — 2 opções erradas em vermelho</li>
                 <li>0 — sem acerto</li>
                 <li className="pt-1">
-                  A cada dica: {TIMER_GRACE_SECONDS}s de graça, depois −
+                  A cada dica: {TIMER_GRACE_SECONDS}s Imune, depois −
                   {TIMER_DECAY_PER_SECOND} pts/s. Ao chegar no valor da próxima
                   dica, o step avança sozinho.
                 </li>
@@ -550,13 +551,14 @@ function FinishedScreen({
   const avg = totalRounds > 0 ? Math.round(totalScore / totalRounds) : 0
   return (
     <div className="relative flex min-h-dvh flex-col items-center justify-center gap-6 overflow-y-auto bg-background px-4 py-16">
-      <div className="absolute right-4 top-4">
+      <AmbientBackground variant="polygons" />
+      <div className="absolute right-4 top-4 z-20">
         <ThemeToggle />
       </div>
-      <div className="w-full max-w-md space-y-4 text-center">
+      <div className="relative z-10 w-full max-w-md space-y-4 text-center">
         <h1 className="text-2xl font-semibold text-foreground">Partida encerrada</h1>
         <p className="text-sm text-muted-foreground">{playerName}</p>
-        <div className="grid grid-cols-3 gap-3 rounded-xl border border-border bg-card p-4">
+        <div className="grid grid-cols-3 gap-3 rounded-xl border border-border bg-card/75 p-4 backdrop-blur">
           <Stat value={`${totalScore}`} label="pontos" />
           <Stat value={`${wonRounds}/${totalRounds}`} label="acertos" />
           <Stat value={`${avg}`} label="média/rodada" />

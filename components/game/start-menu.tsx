@@ -34,7 +34,7 @@ export function StartMenu({
   municipalityCount,
   onStart,
 }: Props) {
-  const [mode, setMode] = useState<GameMode>("fronteiras")
+  const [mode, setMode] = useState<GameMode>("municipios")
   const [rounds, setRounds] = useState<RoundCount>(10)
   const [playerName, setPlayerName] = useState("")
   const [ranking, setRanking] = useState<RankingEntry[]>([])
@@ -87,14 +87,14 @@ export function StartMenu({
             {(
               [
                 {
-                  id: "fronteiras" as const,
-                  icon: Shapes,
-                  meta: `${borderCount} fronteiras`,
-                },
-                {
                   id: "municipios" as const,
                   icon: MapPin,
                   meta: `${municipalityCount} municípios`,
+                },
+                {
+                  id: "fronteiras" as const,
+                  icon: Shapes,
+                  meta: `${borderCount} fronteiras`,
                 },
               ] as const
             ).map((item) => {
